@@ -707,6 +707,9 @@
   let rhythmLoopTimer = null;
   let flatlineOsc = null;
   let flatlineGain = null;
+  let vfOsc = null;
+  let vfLfo = null;
+  let vfGain = null;
   let activeSoundRhythm = "off";
 
   function unlockAudio() {
@@ -714,15 +717,15 @@
     if (audioCtx.state === "suspended") audioCtx.resume();
   }
 
-  function playTone(freq, dur, type = "sine", vol = 0.08) {
+  function playTone(freq, dur, type = "sine", vol = 0.45) {
     if (!soundOn) return;
     try {
       unlockAudio();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(Math.min(1, vol), audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -735,44 +738,118 @@
     if (rhythmLoopTimer) { clearInterval(rhythmLoopTimer); rhythmLoopTimer = null; }
     if (flatlineOsc) { try { flatlineOsc.stop(); flatlineOsc.disconnect(); } catch (e) {} flatlineOsc = null; }
     if (flatlineGain) { try { flatlineGain.disconnect(); } catch (e) {} flatlineGain = null; }
+    if (vfOsc) { try { vfOsc.stop(); vfOsc.disconnect(); } catch (e) {} vfOsc = null; }
+    if (vfLfo) { try { vfLfo.stop(); vfLfo.disconnect(); } catch (e) {} vfLfo = null; }
+    if (vfGain) { try { vfGain.disconnect(); } catch (e) {} vfGain = null; }
     activeSoundRhythm = "off";
   }
 
+  function agendarRitmo(fn, intervaloBaseMs, jitterMs = 0) {
+    let ativo = true;
+    const passo = () => {
+      if (!ativo || !soundOn) return;
+      fn();
+      const jitter = jitterMs > 0 ? (Math.random() * 2 - 1) * jitterMs : 0;
+      const prox = Math.max(80, intervaloBaseMs + jitter);
+      rhythmLoopTimer = setTimeout(passo, prox);
+    };
+    passo();
+    return () => {
+      ativo = false;
+      if (rhythmLoopTimer) { clearTimeout(rhythmLoopTimer); rhythmLoopTimer = null; }
+    };
+  }
+
+  let pararAgendamentoRitmo = null;
+
   function syncRhythmSound(mode) {
-    if (!soundOn || mode === "off") { stopRhythmSound(); return; }
+    if (!soundOn || mode === "off") {
+      if (pararAgendamentoRitmo) { pararAgendamentoRitmo(); pararAgendamentoRitmo = null; }
+      stopRhythmSound();
+      return;
+    }
     if (activeSoundRhythm === mode) return;
+    if (pararAgendamentoRitmo) { pararAgendamentoRitmo(); pararAgendamentoRitmo = null; }
     stopRhythmSound();
     activeSoundRhythm = mode;
 
     try {
       unlockAudio();
+      const now = audioCtx.currentTime;
+
       if (mode === "asystole") {
         flatlineOsc = audioCtx.createOscillator();
         flatlineGain = audioCtx.createGain();
         flatlineOsc.type = "sine";
-        flatlineOsc.frequency.value = 460;
-        flatlineGain.gain.value = 0.035;
+        flatlineOsc.frequency.setValueAtTime(460, now);
+        flatlineGain.gain.setValueAtTime(0.28, now);
         flatlineOsc.connect(flatlineGain);
         flatlineGain.connect(audioCtx.destination);
-        flatlineOsc.start();
+        flatlineOsc.start(now);
       } else if (mode === "vf_coarse" || mode === "vf_fine") {
-        let high = true;
-        rhythmLoopTimer = setInterval(() => {
-          playTone(high ? 980 : 720, 0.13, "square", 0.05);
-          high = !high;
-        }, 240);
-      } else if (mode === "pvt_mono" || mode === "pvt_poly") {
-        rhythmLoopTimer = setInterval(() => playTone(840, 0.055, "sawtooth", 0.045), 315);
+        const grossa = mode === "vf_coarse";
+        vfOsc = audioCtx.createOscillator();
+        vfLfo = audioCtx.createOscillator();
+        const lfoDepth = audioCtx.createGain();
+        vfGain = audioCtx.createGain();
+
+        vfOsc.type = "sawtooth";
+        vfOsc.frequency.setValueAtTime(grossa ? 620 : 540, now);
+
+        // Modulação caótica da frequência para simular ondas irregulares de FV
+        vfLfo.type = "sine";
+        vfLfo.frequency.setValueAtTime(grossa ? 6.5 : 9.0, now);
+        lfoDepth.gain.setValueAtTime(grossa ? 190 : 95, now);
+
+        vfGain.gain.setValueAtTime(grossa ? 0.36 : 0.22, now);
+
+        vfLfo.connect(lfoDepth);
+        lfoDepth.connect(vfOsc.frequency);
+        vfOsc.connect(vfGain);
+        vfGain.connect(audioCtx.destination);
+
+        vfLfo.start(now);
+        vfOsc.start(now);
+      } else if (mode === "pvt_mono") {
+        // ~192 bpm regular e seco
+        pararAgendamentoRitmo = agendarRitmo(() => {
+          playTone(820, 0.065, "sawtooth", 0.42);
+        }, 312);
+      } else if (mode === "pvt_poly") {
+        // ~215 bpm com variação de frequência/amplitude (padrão Torsades)
+        let fase = 0;
+        pararAgendamentoRitmo = agendarRitmo(() => {
+          fase += 0.55;
+          const mod = Math.abs(Math.sin(fase));
+          const freq = 680 + mod * 280;
+          const vol = 0.28 + mod * 0.24;
+          playTone(freq, 0.065, "sawtooth", vol);
+        }, 280);
       } else if (mode === "pea_tachy") {
-        rhythmLoopTimer = setInterval(() => playTone(760, 0.06, "sine", 0.05), 508);
+        // ~118 bpm regular
+        pararAgendamentoRitmo = agendarRitmo(() => {
+          playTone(780, 0.065, "triangle", 0.42);
+        }, 508);
       } else if (mode === "pea_brady") {
-        rhythmLoopTimer = setInterval(() => playTone(560, 0.11, "sine", 0.06), 1580);
+        // ~38 bpm lento
+        pararAgendamentoRitmo = agendarRitmo(() => {
+          playTone(540, 0.12, "triangle", 0.48);
+        }, 1580);
       } else if (mode === "pea_idio") {
-        rhythmLoopTimer = setInterval(() => playTone(420, 0.13, "triangle", 0.065), 1250);
+        // ~48 bpm idioventricular mais grave e alargado
+        pararAgendamentoRitmo = agendarRitmo(() => {
+          playTone(390, 0.16, "sawtooth", 0.45);
+        }, 1250);
       } else if (mode === "pea_agonal") {
-        rhythmLoopTimer = setInterval(() => playTone(310, 0.22, "triangle", 0.06), 2700);
+        // ~22 bpm lento e irregular
+        pararAgendamentoRitmo = agendarRitmo(() => {
+          playTone(290, 0.24, "triangle", 0.48);
+        }, 2700, 220);
       } else if (mode === "sinus") {
-        rhythmLoopTimer = setInterval(() => playTone(880, 0.07, "sine", 0.05), 695);
+        // ~86 bpm rítmico pós-RCE
+        pararAgendamentoRitmo = agendarRitmo(() => {
+          playTone(920, 0.075, "sine", 0.48);
+        }, 695);
       }
     } catch (e) {}
   }
@@ -781,8 +858,11 @@
     unlockAudio();
     soundOn = !soundOn;
     document.getElementById("btnSound").textContent = soundOn ? "SOM: ON" : "SOM: OFF";
-    if (soundOn) { playTone(660, 0.08); syncRhythmSound(ecgMode); }
-    else { stopRhythmSound(); }
+    if (soundOn) { playTone(660, 0.1, "sine", 0.5); syncRhythmSound(ecgMode); }
+    else {
+      if (pararAgendamentoRitmo) { pararAgendamentoRitmo(); pararAgendamentoRitmo = null; }
+      stopRhythmSound();
+    }
   }
 
   setInterval(() => {
