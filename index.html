@@ -31,10 +31,13 @@
       background: var(--bg-grad);
       color: var(--text);
       font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
-      padding: 12px;
+      align-items: flex-start;
+      padding: clamp(6px, 2vw, 14px);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .app {
@@ -46,7 +49,7 @@
       box-shadow: 0 0 45px rgba(220, 38, 38, 0.16);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
     .hidden { display: none !important; }
@@ -56,10 +59,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-bottom: 1px solid var(--border);
       background: #120507;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -67,60 +70,64 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
-      letter-spacing: 1px;
+      font-size: clamp(0.7rem, 2.2vw, 0.78rem);
+      letter-spacing: 0.8px;
       color: #fca5a5;
       font-weight: 600;
     }
 
     .dot {
-      width: 9px; height: 9px; border-radius: 50%;
+      width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
       background: var(--red-bright);
       box-shadow: 0 0 8px var(--red-bright);
       animation: blink 1.2s infinite;
     }
     @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
 
-    .top-controls { display: flex; gap: 8px; align-items: center; }
+    .top-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
     .pill {
       border: 1px solid var(--border);
       background: #1d090c;
       color: #fecaca;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 4px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-family: monospace;
+      white-space: nowrap;
     }
 
     .btn-mini {
       background: #1c0a0d;
       border: 1px solid #522026;
       color: #e5e7eb;
-      padding: 4px 10px;
+      padding: 5px 10px;
+      min-height: 32px;
       border-radius: 4px;
       cursor: pointer;
       font-size: 0.74rem;
+      touch-action: manipulation;
     }
     .btn-mini:hover { border-color: var(--red-bright); background: #2c0f14; }
 
     /* MENU INICIAL */
-    .menu-wrap { padding: 22px; }
+    .menu-wrap { padding: clamp(12px, 3vw, 22px); }
 
     .brand-hero {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
-      padding-bottom: 18px;
-      margin-bottom: 18px;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
+      text-align: center;
     }
 
     .logo-img {
-      width: 92px;
-      height: 92px;
+      width: clamp(68px, 16vw, 92px);
+      height: clamp(68px, 16vw, 92px);
       object-fit: contain;
       background: #fff;
       padding: 6px;
@@ -128,38 +135,40 @@
       border: 2px solid var(--red-dark);
     }
 
-    .brand-hero h1 { font-size: 1.4rem; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
-    .brand-hero p { font-size: 0.84rem; color: #fca5a5; letter-spacing: 1.5px; margin-top: 4px; }
+    .brand-hero h1 { font-size: clamp(1.1rem, 3.5vw, 1.4rem); letter-spacing: 0.8px; text-transform: uppercase; color: #fff; }
+    .brand-hero p { font-size: clamp(0.75rem, 2.4vw, 0.84rem); color: #fca5a5; letter-spacing: 1px; margin-top: 4px; }
 
     .intro-text {
       border-left: 3px solid var(--red);
-      padding: 12px 15px;
+      padding: 12px 14px;
       background: rgba(255,255,255,0.03);
       margin-bottom: 16px;
-      line-height: 1.6;
-      font-size: 0.9rem;
+      line-height: 1.55;
+      font-size: clamp(0.84rem, 2.5vw, 0.9rem);
       color: #d4d4d8;
     }
 
     .btn-start-random {
       width: 100%;
       padding: 14px;
+      min-height: 48px;
       background: linear-gradient(90deg, #7f1d1d, #b91c1c);
       border: 1px solid var(--red-bright);
       border-radius: 8px;
       color: #fff;
-      font-size: 0.95rem;
+      font-size: clamp(0.82rem, 2.6vw, 0.95rem);
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 0.8px;
       cursor: pointer;
       margin-bottom: 18px;
+      touch-action: manipulation;
     }
     .btn-start-random:hover { background: linear-gradient(90deg, #991b1b, #dc2626); }
 
     .grid-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #fca5a5;
-      letter-spacing: 1.2px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       margin: 14px 0 10px;
       font-weight: 700;
@@ -168,7 +177,7 @@
 
     .cases-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 8px;
       margin-bottom: 10px;
     }
@@ -178,10 +187,12 @@
       border: 1px solid #38141a;
       border-radius: 6px;
       color: var(--text);
-      padding: 9px 11px;
+      padding: 10px 11px;
+      min-height: 54px;
       text-align: left;
       cursor: pointer;
       transition: all 0.15s;
+      touch-action: manipulation;
     }
     .case-btn:hover { border-color: var(--red-bright); background: #240c10; }
     .case-btn.shock-card { border-color: #713f12; background: #1a1207; }
@@ -193,20 +204,20 @@
     /* LAYOUT PRINCIPAL DO JOGO */
     .game-layout {
       display: grid;
-      grid-template-columns: 0.82fr 1.18fr;
-      gap: 14px;
-      padding: 14px;
+      grid-template-columns: minmax(280px, 0.82fr) minmax(320px, 1.18fr);
+      gap: 12px;
+      padding: clamp(10px, 2.2vw, 14px);
       flex: 1;
     }
-    @media (max-width: 880px) { .game-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .game-layout { grid-template-columns: 1fr; } }
 
-    .left-col { display: flex; flex-direction: column; gap: 12px; }
+    .left-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
-    .side-brand { display: flex; align-items: center; gap: 12px; padding: 4px 2px; }
+    .side-brand { display: flex; align-items: center; gap: 10px; padding: 2px; }
 
     .side-logo {
-      width: 66px;
-      height: 66px;
+      width: 54px;
+      height: 54px;
       object-fit: contain;
       background: #fff;
       padding: 4px;
@@ -215,19 +226,22 @@
       flex-shrink: 0;
     }
 
-    .side-brand h2 { font-size: 1rem; line-height: 1.2; text-transform: uppercase; color: #fff; }
-    .side-brand span { display: block; font-size: 0.7rem; color: #fca5a5; margin-top: 3px; letter-spacing: 1px; }
+    .side-brand h2 { font-size: clamp(0.9rem, 2.8vw, 1rem); line-height: 1.2; text-transform: uppercase; color: #fff; }
+    .side-brand span { display: block; font-size: 0.68rem; color: #fca5a5; margin-top: 3px; letter-spacing: 0.8px; }
 
     .diary-panel {
       flex: 1;
       background: rgba(8, 3, 4, 0.85);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      min-height: 410px;
+      min-height: 210px;
       max-height: 585px;
+    }
+    @media (max-width: 900px) {
+      .diary-panel { max-height: 220px; min-height: 165px; }
     }
 
     .log-feed {
@@ -235,17 +249,18 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
       padding-right: 4px;
       font-family: 'Consolas', 'Courier New', monospace;
     }
 
     .log-entry {
-      font-size: 0.85rem;
-      line-height: 1.5;
+      font-size: clamp(0.78rem, 2.3vw, 0.85rem);
+      line-height: 1.48;
       padding-left: 9px;
       border-left: 2px solid #3f1d22;
       animation: fadeIn 0.25s ease;
+      overflow-wrap: anywhere;
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -259,1418 +274,8 @@
     .log-entry.danger { border-left-color: var(--red-bright); color: #fca5a5; background: rgba(220,38,38,0.12); padding: 7px 9px; border-radius: 4px; }
 
     /* MONITOR MULTIPARAMÉTRICO COMPACTO */
-    .right-col { display: flex; flex-direction: column; gap: 12px; }
+    .right-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
     .monitor-shell {
       background: #08080a;
       border: 2px solid #3b1c20;
-      border-radius: 10px;
-      overflow: hidden;
-      font-family: 'Segoe UI', Arial, sans-serif;
-    }
-
-    .mon-top-bar {
-      background: var(--mon-bar);
-      color: #fff;
-      text-align: center;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 3px 10px;
-    }
-    .mon-top-bar.alert { background: #b91c1c; }
-    .mon-top-bar.shock { background: #ca8a04; color: #000; font-weight: 800; }
-    .mon-top-bar.rosc { background: #15803d; color: #fff; font-weight: 700; }
-
-    .mon-body {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      background: #050506;
-      padding: 6px;
-      gap: 6px;
-    }
-    @media (max-width: 560px) { .mon-body { grid-template-columns: 1fr; } }
-
-    .mon-waves { background: #040405; display: flex; align-items: center; }
-
-    canvas#monitorCanvas { width: 100%; height: 162px; display: block; }
-
-    .mon-nums { display: flex; flex-direction: column; gap: 4px; }
-
-    .m-box {
-      border: 1px solid #52525b;
-      border-radius: 5px;
-      padding: 3px 7px;
-      background: #09090b;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 33px;
-    }
-
-    .m-vlabel {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-size: 0.54rem;
-      color: #d4d4d8;
-      padding-left: 4px;
-      border-left: 1px solid #27272a;
-      margin-right: 6px;
-      text-align: center;
-    }
-
-    .m-val-big { font-size: 1.35rem; font-weight: 800; line-height: 1; font-family: 'Consolas', monospace; }
-    .m-unit { font-size: 0.6rem; color: #a1a1aa; display: block; text-align: right; }
-
-    .m-ecg-val { color: var(--mon-ecg); }
-    .m-spo2-val { color: var(--mon-spo2); }
-    .m-co2-val { color: var(--mon-co2); }
-    .m-temp-val { color: var(--mon-temp); }
-
-    .m-pa-stack { width: 100%; display: flex; flex-direction: column; gap: 1px; font-family: 'Consolas', monospace; }
-    .m-pa-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.78rem; font-weight: 700; }
-    .m-pa-row.p1 { color: #f4f4f5; }
-    .m-pa-row.p2 { color: var(--mon-p2); }
-    .m-pa-row span { font-size: 0.6rem; color: #a1a1aa; }
-
-    .m-split { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-    .m-sub-box {
-      border: 1px solid #52525b;
-      border-radius: 5px;
-      padding: 3px 5px;
-      background: #09090b;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .m-sub-val { font-size: 1rem; font-weight: 800; font-family: 'Consolas', monospace; line-height: 1.05; }
-
-    .mon-bottom-bar {
-      background: var(--mon-bar);
-      color: #fff;
-      padding: 3px 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.68rem;
-      font-family: monospace;
-    }
-    .mon-btn-fake { background: #e5e7eb; color: #111; padding: 0 6px; border-radius: 3px; font-weight: 700; margin-right: 4px; }
-
-    /* PAINEL DE CONTROLE + TRILHA */
-    .control-panel {
-      background: rgba(12, 5, 6, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      flex: 1;
-    }
-
-    .stepper { display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.69rem; font-family: monospace; }
-    .step-pill {
-      padding: 3px 6px;
-      border-radius: 4px;
-      border: 1px solid #3f1d22;
-      background: #170a0c;
-      color: #71717a;
-    }
-    .step-pill.active { border-color: var(--red-bright); background: rgba(239, 68, 68, 0.18); color: #fff; font-weight: 700; }
-    .step-pill.active-pos { border-color: var(--cyan); background: rgba(56, 189, 248, 0.2); color: #e0f2fe; font-weight: 700; }
-    .step-pill.done { border-color: #166534; background: rgba(34, 197, 94, 0.12); color: #86efac; }
-
-    .status-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.8rem; color: #e5e7eb; }
-    .status-row strong { color: #fca5a5; }
-
-    .timer-wrap {
-      width: 100%;
-      height: 16px;
-      background: #231114;
-      border: 1px solid #4a1c22;
-      border-radius: 5px;
-      overflow: hidden;
-      position: relative;
-    }
-    .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #b91c1c, #ef4444); transition: width 0.12s linear; }
-    .timer-label {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 8px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 0 1px 2px #000;
-    }
-
-    .choices-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .choices-title { font-size: 0.78rem; letter-spacing: 0.8px; text-transform: uppercase; color: #f3f4f6; font-weight: 700; }
-
-    .actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (max-width: 600px) { .actions-grid { grid-template-columns: 1fr; } }
-
-    .act-btn {
-      background: #170b0d;
-      border: 1px solid #4d2228;
-      border-radius: 8px;
-      color: #f9fafb;
-      padding: 10px 12px;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 74px;
-    }
-    .act-btn:hover { background: #2b0f14; border-color: var(--red-bright); transform: translateY(-1px); }
-    .act-btn strong { font-size: 0.82rem; line-height: 1.3; color: #fff; }
-    .act-btn small { font-size: 0.71rem; color: #a1a1aa; margin-top: 4px; line-height: 1.3; }
-
-    /* TELA FINAL + PROTOCOLO PÓS-PCR DETALHADO */
-    .end-wrap { padding: 22px; }
-    .end-card {
-      padding: 20px;
-      border-radius: 12px;
-      border: 2px solid var(--red);
-      background: rgba(220, 38, 38, 0.08);
-      margin-bottom: 18px;
-      line-height: 1.6;
-      font-size: 0.9rem;
-      display: grid;
-      grid-template-columns: 210px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 760px) { .end-card { grid-template-columns: 1fr; } }
-    .end-card.alive { border-color: var(--ok); background: rgba(34, 197, 94, 0.07); }
-    .end-card h2 { margin-bottom: 10px; font-size: 1.28rem; }
-    .end-card.alive h2 { color: var(--ok); }
-    .end-card.dead h2 { color: var(--red-bright); }
-
-    .char-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0,0,0,0.45);
-      border-radius: 12px;
-      padding: 14px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .char-stage svg { width: 170px; height: 170px; }
-    .char-badge {
-      margin-top: 8px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      padding: 4px 10px;
-      border-radius: 99px;
-      text-transform: uppercase;
-      text-align: center;
-    }
-    .alive .char-badge { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid #22c55e; }
-    .dead .char-badge { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
-
-    .pos-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-    @media (max-width: 700px) { .pos-grid { grid-template-columns: 1fr; } }
-
-    .pos-box {
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-left: 3px solid var(--ok);
-      border-radius: 8px;
-      padding: 11px 12px;
-      font-size: 0.82rem;
-      line-height: 1.5;
-    }
-    .pos-box.highlight {
-      grid-column: 1 / -1;
-      border-left-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.08);
-    }
-    .pos-box h3 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #86efac;
-      margin-bottom: 6px;
-    }
-    .pos-box.highlight h3 { color: #7dd3fc; }
-    .pos-box ul { padding-left: 16px; }
-    .pos-box li { margin-bottom: 4px; color: #e5e7eb; }
-
-    @keyframes heartPop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.14); } }
-    .heart-anim { transform-origin: center; animation: heartPop 0.85s infinite; }
-    @keyframes floatGhost { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
-    .halo-anim { animation: floatGhost 2s ease-in-out infinite; }
-  </style>
-</head>
-<body>
-
-<div class="app">
-  <div class="topbar">
-    <div class="top-left">
-      <div class="dot"></div>
-      LAUEP • TREINAMENTO ACLS 2025 (PCR + PÓS-PARADA)
-    </div>
-    <div class="top-controls">
-      <span class="pill" id="pillCycle">CICLO 0/5</span>
-      <span class="pill" id="pillMode">ESPERA</span>
-      <button class="btn-mini" id="btnSound" onclick="toggleSound()">SOM: ON</button>
-      <button class="btn-mini hidden" id="btnAbort" onclick="goHome()">SAIR</button>
-    </div>
-  </div>
-
-  <!-- MENU INICIAL -->
-  <div class="menu-wrap" id="screenHome">
-    <div class="brand-hero">
-      <img class="logo-img" src="images.jpg" alt="LAUEP"
-           onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo-lauep.png';}else{this.style.display='none';}" />
-      <div>
-        <h1>Treinamento ACLS • PCR & Pós-Parada</h1>
-        <p>LAUEP • Ritmos Chocáveis, Não Chocáveis e Cuidados Pós-PCR (AHA 2025)</p>
-      </div>
-    </div>
-
-    <div class="intro-text">
-      Conduza o atendimento completo segundo as <strong>Diretrizes AHA 2025</strong>: Reconhecimento → RCP → <strong>M</strong>onitorização → <strong>Choque se FV/TVSP</strong> → <strong>O</strong>xigenação → <strong>V</strong>eia/Drogas → Investigação/Tratamento → <strong>Etapa 7: Cuidados Pós-PCR</strong> específicos para cada caso clínico.
-    </div>
-
-    <button class="btn-start-random" onclick="startRandom()">
-      ▶ INICIAR PLANTÃO ALEATÓRIO (RITMO E CAUSA OCULTOS)
-    </button>
-
-    <div class="grid-title shock-title">⚡ Ritmos Chocáveis (FV e TVSP — 4 casos com Desfibrilação):</div>
-    <div class="cases-grid" id="shockGrid"></div>
-
-    <div class="grid-title">🩺 Ritmos Não Chocáveis (5Hs e 5Ts — 20 casos):</div>
-    <div class="cases-grid" id="nonShockGrid"></div>
-  </div>
-
-  <!-- TELA DO JOGO -->
-  <div class="game-layout hidden" id="screenGame">
-    <!-- ESQUERDA -->
-    <div class="left-col">
-      <div class="side-brand">
-        <img class="side-logo" src="images.jpg" alt="LAUEP"
-             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo-lauep.png';}else{this.style.display='none';}" />
-        <div>
-          <h2>Treinamento ACLS • PCR</h2>
-          <span>LAUEP • PROTOCOLO AHA 2025</span>
-        </div>
-      </div>
-
-      <div class="diary-panel">
-        <div class="log-feed" id="logFeed"></div>
-      </div>
-    </div>
-
-    <!-- DIREITA -->
-    <div class="right-col">
-      <div class="monitor-shell">
-        <div class="mon-top-bar" id="monAlertBar">Cabo de ECG desconectado</div>
-
-        <div class="mon-body">
-          <div class="mon-waves">
-            <canvas id="monitorCanvas" width="420" height="162"></canvas>
-          </div>
-
-          <div class="mon-nums">
-            <div class="m-box">
-              <div style="display:flex;align-items:center;">
-                <span class="m-vlabel">ECG</span>
-                <div style="font-size:0.7rem;color:#fca5a5;">♥<br><span style="color:#a1a1aa;">dII</span></div>
-              </div>
-              <div>
-                <div class="m-val-big m-ecg-val" id="mBpm">--</div>
-                <span class="m-unit">bpm</span>
-              </div>
-            </div>
-
-            <div class="m-box">
-              <div style="display:flex;align-items:center;">
-                <span class="m-vlabel">SPO2</span>
-                <div style="font-size:0.7rem;color:#fff;">♡<br><span id="mPulse" style="color:#d4d4d8;">--</span></div>
-              </div>
-              <div>
-                <div class="m-val-big m-spo2-val" id="mSpo2">--</div>
-                <span class="m-unit">%</span>
-              </div>
-            </div>
-
-            <div class="m-box">
-              <div class="m-pa-stack">
-                <div class="m-pa-row p1"><span>P1▸</span><div id="mPa1">--/-- (--)</div></div>
-                <div class="m-pa-row p2"><span>P2▸</span><div id="mPa2">--/-- (--)</div></div>
-              </div>
-            </div>
-
-            <div class="m-split">
-              <div class="m-sub-box">
-                <span class="m-vlabel">CO2</span>
-                <div><div class="m-sub-val m-co2-val" id="mEtco2">--</div><span class="m-unit">mmHg</span></div>
-              </div>
-              <div class="m-sub-box">
-                <span class="m-vlabel">PANI</span>
-                <div style="text-align:right;font-family:monospace;">
-                  <div style="font-size:0.74rem;font-weight:700;color:#fff;" id="mPani">--/--</div>
-                  <div style="font-size:0.64rem;color:#a1a1aa;" id="mPam">(--)</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="m-split">
-              <div class="m-sub-box">
-                <span class="m-vlabel">RESP</span>
-                <div><div class="m-sub-val" style="color:#fff;" id="mResp">--</div><span class="m-unit">rps</span></div>
-              </div>
-              <div class="m-sub-box">
-                <span class="m-vlabel">TEMP</span>
-                <div><div class="m-sub-val m-temp-val" id="mTemp">--</div><span class="m-unit">°C</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mon-bottom-bar">
-          <div><span class="mon-btn-fake">set ⚙</span><span class="mon-btn-fake">⊙</span></div>
-          <div id="monClock">--/--/---- | --:--:--</div>
-          <div style="color:#facc15;">▮▮▮▯</div>
-        </div>
-      </div>
-
-      <!-- CONTROLES -->
-      <div class="control-panel">
-        <div class="stepper">
-          <span class="step-pill" id="sp1">1.PCR</span>
-          <span class="step-pill" id="sp2">2.RCP</span>
-          <span class="step-pill" id="sp3">3.M</span>
-          <span class="step-pill" id="sp4">4.O</span>
-          <span class="step-pill" id="sp5">5.V</span>
-          <span class="step-pill" id="sp6">6.CICLOS</span>
-          <span class="step-pill" id="sp7">7.PÓS-PCR</span>
-        </div>
-
-        <div class="status-row">
-          <span>Ciclo: <strong id="stCycle">1 / 5</strong></span>
-          <span>Choques: <strong id="stShocks">0</strong></span>
-          <span>Epi: <strong id="stEpi">0</strong></span>
-          <span>Perfusão: <strong id="stPerf">--</strong></span>
-        </div>
-
-        <div class="timer-wrap">
-          <div class="timer-fill" id="timerFill"></div>
-          <div class="timer-label">
-            <span>Tempo de decisão</span>
-            <span id="monTimer">40s</span>
-          </div>
-        </div>
-
-        <div class="choices-head">
-          <div class="choices-title" id="choicesTitle">ESCOLHA SUA CONDUTA (4 OPÇÕES)</div>
-        </div>
-        <div class="actions-grid" id="actionsList"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TELA FINAL COM PERSONAGEM E PROTOCOLO PÓS-PCR DETALHADO -->
-  <div class="end-wrap hidden" id="screenEnd">
-    <div class="end-card" id="endCard">
-      <div class="char-stage" id="charStage"></div>
-      <div>
-        <h2 id="endTitle"></h2>
-        <div id="endBody"></div>
-      </div>
-    </div>
-    <button class="btn-start-random" onclick="goHome()">[ RETORNAR AO PLANTÃO ]</button>
-  </div>
-</div>
-
-<script>
-  const CASOS = [{"id": 101, "chocavel": true, "causa": "FV Grossa (Chocável)", "titulo": "IAM Agudo em Sala de Emergência", "ritmoIni": "vf_coarse", "ritmoPiora": "asystole", "temp": 36.5, "abertura": "Homem, 58 anos, dor torácica em aperto irradiada para MSE há 40 min. Subitamente revira os olhos e perde a consciência.", "exame": "EXAME FÍSICO: Sudorese fria profusa, sem sinais de trauma ou pneumotórax.", "pocus": "POCUS: Fibrilação caótica das paredes ventriculares sem ejeção.", "lab": "LAB/ECG PRÉVIO: Supra de ST em parede anterior (V1–V4); K+ 4,2 mEq/L.", "hist": "HISTÓRIA: Hipertenso e tabagista; dor anginosa típica antes da parada.", "tratOk": "Amiodarona 300 mg IV em bolus (para FV refratária) + acionar hemodinâmica/angioplastia pós-RCE.", "distratores": ["Administrar Atropina 1 mg IV em bolus.", "Realizar pericardiocentese de emergência.", "Administrar Bicarbonato de Sódio 8,4% de rotina."], "posPcrPergunta": "ECG 12D pós-RCE confirma supra de ST persistente em V1–V4 (paciente ainda comatoso). Qual a conduta cardiológica imediata (AHA 2025)?", "posPcrOk": "Angiografia coronária de emergência (ICP primária da artéria culpada) independentemente do coma (Classe 1).", "posPcrDistratores": ["Aguardar o paciente acordar (≥72h) antes de realizar cateterismo cardíaco.", "Revascularizar imediatamente todas as lesões não culpadas mesmo em choque cardiogênico.", "Instalar suporte circulatório mecânico (ECMO/Impella) de rotina em todos os casos pós-IAM."], "posPcrEspecifico": ["Angiografia coronária de emergência (Classe 1) devido a supra de ST persistente, mesmo em coma; se doença multiarterial com choque, tratar inicialmente apenas a artéria culpada.", "Monitorar choque cardiogênico pós-IAM (manter PAM ≥ 65 mmHg; suporte circulatório mecânico temporário apenas se choque refratário altamente selecionado).", "Dupla antiagregação plaquetária e anticoagulação conforme protocolo da hemodinâmica; ecocardiograma à beira do leito para avaliar fração de ejeção.", "Iniciar controle de temperatura (32–37,5°C por ≥36h) se não seguir comandos verbais após suspensão de sedação."]}, {"id": 102, "chocavel": true, "causa": "FV Fina (Chocável)", "titulo": "PCR Extra-Hospitalar Prolongada", "ritmoIni": "vf_fine", "ritmoPiora": "asystole", "temp": 35.9, "abertura": "Homem, 65 anos, colapso súbito em casa há 6 minutos. Chega trazido pelo resgate em RCP.", "exame": "EXAME FÍSICO: Cianose leve, tórax simétrico, sem sinais de hemorragia.", "pocus": "POCUS: Sem derrame pericárdico; miocárdio em fibrilação de baixa amplitude.", "lab": "LAB RÁPIDO: pH 7,19, K+ 4,5 mEq/L, glicemia 148 mg/dL.", "hist": "HISTÓRIA: Cardiopatia isquêmica prévia com fração de ejeção reduzida.", "tratOk": "Amiodarona 300 mg IV (ou Lidocaína 1–1,5 mg/kg) após choques seriados e RCP de alta qualidade.", "distratores": ["Tratar como assistolia e não desfibrilar.", "Administrar Adenosina 6 mg IV em bolus rápido.", "Realizar toracocentese de alívio."], "posPcrPergunta": "ECG pós-RCE sem supra de ST, paciente comatoso e hemodinamicamente estável (PAM 74 mmHg). Qual a estratégia coronária (AHA 2025)?", "posPcrOk": "Estratégia seletiva/tardia de angiografia coronária (antes da alta hospitalar por etiologia cardíaca suspeita e ritmo chocável inicial).", "posPcrDistratores": ["Angiografia coronária de emergência obrigatória em <2 horas mesmo estável e sem supra de ST.", "Dispensar investigação coronária definitivamente pois não houve supra de ST.", "Iniciar infusão rápida de soro gelado pré-hospitalar/emergência para induzir hipotermia."], "posPcrEspecifico": ["Em paciente comatoso estável SEM supra de ST, choque ou arritmia recorrente, a angiografia de emergência não supera a estratégia tardia/seletiva (Classe 3: Nenhum benefício), mas deve ser realizada antes da alta hospitalar (Classe 1).", "Ecocardiografia à beira do leito para quantificar disfunção sistólica de VE e guiar fluidos/vasopressores (PAM ≥ 65 mmHg).", "Avaliar TC de cabeça à pelve para investigar complicações da RCP prolongada (fraturas, pneumotórax, hemorragia).", "Avaliação para CDI (cardiodesfibrilador implantável) e reabilitação cardiopulmonar/cognitiva antes da alta."]}, {"id": 103, "chocavel": true, "causa": "TVSP Monomórfica (Chocável)", "titulo": "Cicatriz de IAM Prévio", "ritmoIni": "pvt_mono", "ritmoPiora": "vf_coarse", "temp": 36.4, "abertura": "Mulher, 69 anos, histórico de IAM há 3 anos, relata palpitações intensas e desaba na triagem.", "exame": "EXAME FÍSICO: Sem pulso central, apneica, sem turgência jugular isolada.", "pocus": "POCUS: Ventrículo esquerdo dilatado com acinesia septal prévia.", "lab": "LAB RÁPIDO: K+ 4,0 mEq/L, Mg2+ 1,9 mg/dL, Hb 12,4 g/dL.", "hist": "HISTÓRIA: Insuficiência cardíaca pós-IAM; esqueceu medicações nos últimos dias.", "tratOk": "Desfibrilação não sincronizada (200J) + Amiodarona 300 mg IV para TVSP refratária.", "distratores": ["Aplicar cardioversão sincronizada com 50J.", "Administrar Verapamil IV.", "Realizar manobra vagal modificada."], "posPcrPergunta": "Após o RCE, a paciente apresenta episódios recorrentes de TV ventricular instável apesar de eletrólitos normais. O que considerar (AHA 2025)?", "posPcrOk": "Infusão de manutenção antiarrítmica + considerar angiografia coronária de emergência por instabilidade elétrica recorrente (Classe 2a).", "posPcrDistratores": ["Suspender monitorização contínua e manter apenas observação em enfermaria.", "Administrar profilaxia anticonvulsivante de rotina para evitar arritmias.", "Manter PaCO2 em 55 mmHg para induzir hipercapnia terapêutica."], "posPcrEspecifico": ["Arritmias ventriculares recorrentes ou refratárias pós-RCE justificam angiografia coronária de emergência mesmo sem supra de ST (Classe 2a).", "Manter eletrólitos em faixa ótima (K+ > 4,0 mEq/L, Mg2+ > 2,0 mg/dL) e infusão de manutenção de amiodarona se indicada.", "Ecocardiograma para reavaliar função ventricular e trombo intracavitário; avaliação eletrofisiológica para CDI.", "Controle de temperatura (32–37,5°C por ≥36h) se permanecer não responsiva a comandos."]}, {"id": 104, "chocavel": true, "causa": "TVSP Polimórfica / Torsades", "titulo": "QT Longo e Hipomagnesemia", "ritmoIni": "pvt_poly", "ritmoPiora": "vf_coarse", "temp": 36.6, "abertura": "Mulher, 44 anos, em uso de antiarrítmico e diurético, evolui com síncope súbita e ausência de pulso.", "exame": "EXAME FÍSICO: Sem sinais de trauma, pulmões limpos, ausência de pulso carotídeo.", "pocus": "POCUS: Sem derrame pericárdico ou dilatação de ventrículo direito.", "lab": "LAB RÁPIDO: Magnésio 0,9 mg/dL, Potássio 2,8 mEq/L.", "hist": "ECG PRÉVIO: Intervalo QTc muito prolongado (560 ms) precedendo TV polimórfica.", "tratOk": "Desfibrilação (200J) + Sulfato de Magnésio 1–2 g IV diluído (específico para Torsades de Pointes).", "distratores": ["Administrar Amiodarona (pode prolongar ainda mais o QT).", "Administrar Adenosina 12 mg IV.", "Realizar trombólise sistêmica."], "posPcrPergunta": "No pós-RCE de Torsades de Pointes por QT longo e hipomagnesemia, qual medida é obrigatória?", "posPcrOk": "Suspender todas as drogas que prolongam o QT, manter reposição de Mg2+ e K+ (alvo K+ > 4,0) e monitorar QTc seriado.", "posPcrDistratores": ["Iniciar amiodarona em infusão contínua por 24 horas para prevenir recorrência.", "Manter bradicardia induzida (< 50 bpm) com betabloqueador IV.", "Evitar reposição de potássio para não causar hipercalemia."], "posPcrEspecifico": ["Suspensão imediata de fármacos prolongadores do intervalo QT (antiarrítmicos classe IA/III, macrolídeos, antipsicóticos, ondansetrona).", "Reposição contínua de Sulfato de Magnésio (manutenção 0,5–1 g/h) e correção vigorosa de Potássio (meta > 4,0 mEq/L).", "Evitar bradicardia (pausa-dependente agrava Torsades); se recorrência refratária, considerar marca-passo temporário (overdrive pacing) ou isoproterenol.", "ECG 12D seriado acompanhando normalização do QTc e rastreio de síndrome do QT longo congênito."]}, {"id": 1, "chocavel": false, "causa": "Hipovolemia (H)", "titulo": "Trauma Abdominal Fechado", "ritmoIni": "pea_tachy", "ritmoPiora": "asystole", "temp": 35.8, "abertura": "Homem, 28 anos, colisão moto x carro. Pele fria, palidez extrema. Cai arresponsivo na maca.", "exame": "EXAME FÍSICO: Abdome tenso e distendido, extremidades geladas, mucosas hipocoradas 3+/4+.", "pocus": "POCUS/FAST: Grande volume de líquido livre em espaço de Morison (hemoperitônio maciço).", "lab": "LAB RÁPIDO: Hb 5,4 g/dL, lactato 9,2 mmol/L, K+ 4,3 mEq/L, pH 7,24.", "hist": "HISTÓRIA: Trauma abdominal fechado de alta energia há 25 minutos.", "tratOk": "Cristaloide aquecido + protocolo de transfusão maciça e cirurgia imediata.", "distratores": ["Toracocentese de alívio em 5º EIC.", "Trombólise sistêmica com Alteplase IV.", "Gluconato de Cálcio 10% IV e Bicarbonato."], "posPcrPergunta": "Paciente em RCE após hemoperitônio maciço. Qual a prioridade cirúrgica e hemodinâmica pós-PCR?", "posPcrOk": "Encaminhar imediatamente ao centro cirúrgico (controle de danos), manter transfusão equilibrada 1:1:1, ácido tranexâmico e prevenir tríade letal.", "posPcrDistratores": ["Induzir hipotermia terapêutica a 32°C imediatamente para neuroproteção.", "Infundir 6 litros de soro fisiológico frio antes de chamar a cirurgia.", "Iniciar anticoagulação plena para prevenir TVP pós-PCR."], "posPcrEspecifico": ["Controle definitivo do sangramento (laparotomia de controle de danos imediata) — não atrasar cirurgia.", "Transfusão balanceada (hemácias : plasma : plaquetas 1:1:1), ácido tranexâmico (se <3h do trauma) e monitorização de cálcio ionizado e coagulograma/tromboelastografia.", "Evitar hipotermia (preferir controle de temperatura normotérmico 36–37,5°C para não agravar coagulopatia do trauma).", "TC de corpo inteiro (cabeça à pelve) somente após estabilidade hemodinâmica para avaliar lesões associadas e complicações da RCP."]}, {"id": 2, "chocavel": false, "causa": "Hipovolemia (H)", "titulo": "Hemorragia Digestiva Alta", "ritmoIni": "pea_tachy", "ritmoPiora": "pea_agonal", "temp": 36.1, "abertura": "Homem, 56 anos, hepatopata, apresenta hematêmese maciça na sala de emergência e perde a consciência.", "exame": "EXAME FÍSICO: Mucosas 4+/4+ descoradas, sangue vivo em cavidade oral e melena volumosa.", "pocus": "POCUS: Veia cava inferior totalmente colabada; câmaras cardíacas vazias ('kissing walls').", "lab": "LAB RÁPIDO: Hb 4,1 g/dL, plaquetas 58.000, RNI 2,4.", "hist": "HISTÓRIA: Cirrose hepática com varizes esofágicas conhecidas.", "tratOk": "Transfusão maciça equilibrada + reposição volêmica em acessos calibrosos.", "distratores": ["Pericardiocentese subxifoide de emergência.", "Bicarbonato de sódio 8,4% IV em bolus.", "Administrar Naloxona 2 mg IV."], "posPcrPergunta": "No pós-RCE da HDA varicosa em hepatopata, qual conjunto terapêutico é indispensável?", "posPcrOk": "Terlipressina/Octreotide IV, IBP IV, antibiótico profilático (ceftriaxona), proteção de via aérea e EDA de urgência (<12h).", "posPcrDistratores": ["Transfundir até hemoglobina > 12 g/dL para aumentar oferta de O2.", "Suspender proteção de via aérea e extubar imediatamente antes da endoscopia.", "Iniciar trombólise para prevenir trombose de veia porta."], "posPcrEspecifico": ["Controle hemostático específico: vasoconstritor esplâncnico (terlipressina 2 mg IV bolus ou octreotide 50 mcg bolus + 50 mcg/h) e endoscopia digestiva alta (EDA) de urgência assim que estabilizado.", "Antibioticoprofilaxia obrigatória no cirrótico com HDA (ceftriaxona 1–2 g/dia IV) e inibidor de bomba de prótons IV.", "Transfusão criteriosa pós-estabilização (meta Hb 7–8 g/dL para evitar aumento de pressão portal) mantendo PAM ≥ 65 mmHg.", "Manter via aérea definitiva protegida durante a EDA e monitorar encefalopatia hepática."]}, {"id": 3, "chocavel": false, "causa": "Hipóxia (H)", "titulo": "Asma Potencialmente Fatal", "ritmoIni": "pea_brady", "ritmoPiora": "asystole", "temp": 36.7, "abertura": "Mulher, 24 anos, crise asmática refratária. Esforço extremo seguido de cianose central e parada.", "exame": "EXAME FÍSICO: Cianose central intensa, tórax silencioso bilateral, alta resistência para ventilar.", "pocus": "POCUS PULMONAR: Deslizamento pleural presente bilateralmente (afasta pneumotórax neste momento).", "lab": "LAB RÁPIDO: Gasometria pré-PCR com PaO2 44 mmHg, PaCO2 82 mmHg, pH 7,08.", "hist": "HISTÓRIA: Asma grave com 2 intubações prévias; uso contínuo de salbutamol em casa.", "tratOk": "O2 100% com baixa FR e baixo volume corrente (evitando auto-PEEP) + broncodilatador/avaliar ECLS.", "distratores": ["Hiperventilar a 25 irpm para lavar CO2 rapidamente.", "Transfusão maciça de concentrado de hemácias.", "Administrar Flumazenil 1 mg IV."], "posPcrPergunta": "Na ventilação mecânica pós-RCE da asma grave, qual ajuste protege contra barotrauma e nova parada?", "posPcrOk": "Baixa FR (8–12 irpm), baixo volume corrente (6 mL/kg), tempo expiratório prolongado (evitar auto-PEEP), corticoide IV e checar pneumotórax.", "posPcrDistratores": ["Frequência respiratória de 24 irpm para normalizar PaCO2 em 10 minutos.", "Aplicar PEEP elevada (15 cmH2O) de rotina para recrutar alvéolos.", "Suspender sedação imediatamente mesmo com assincronia grave."], "posPcrEspecifico": ["Ventilação protetora na asma: baixa FR (8–12 irpm), volume corrente 6 mL/kg peso ideal, relação I:E prolongada (1:3 a 1:5), pressão de platô < 30 cmH2O; tolerar hipercapnia permissiva moderada se acidemia controlada.", "Se elevação súbita da pressão de pico ou hipotensão, avaliar imediatamente pneumotórax hipertensivo (Classe 1) ou hiperinsuflação dinâmica (breve desconexão do ventilador).", "Manter broncodilatadores inalatórios contínuos no circuito, corticoide sistêmico IV (metilprednisolona/hidrocortisona) e considerar sulfato de magnésio IV; se refratária, considerar anestésicos voláteis ou ECLS (AHA 2025).", "Sedação adequada (ex: cetamina/propofol) garantindo sincronia com o ventilador e evitando consciência da paralisia."]}, {"id": 4, "chocavel": false, "causa": "Hipóxia (H)", "titulo": "Afogamento em Água Doce", "ritmoIni": "asystole", "ritmoPiora": "asystole", "temp": 34.5, "abertura": "Jovem, 19 anos, retirado de rio após submersão prolongada. Apneico, cianótico e sem pulso.", "exame": "EXAME FÍSICO: Espuma rósea abundante em orofaringe, cianose generalizada.", "pocus": "POCUS PULMONAR: Linhas B difusas bilaterais compatíveis com edema/aspiração.", "lab": "LAB RÁPIDO: PaO2 38 mmHg, lactato 8,5 mmol/L, K+ 4,6 mEq/L.", "hist": "HISTÓRIA: Submersão estimada em 5 minutos em rio de água doce.", "tratOk": "Aspiração de via aérea + priorizar ventilações eficazes com O2 a 100% junto à RCP.", "distratores": ["Manter apenas compressões sem ventilações (hands-only).", "Administrar Naloxona 2 mg IV.", "Realizar pericardiocentese de alívio."], "posPcrPergunta": "No pós-RCE de afogamento com edema pulmonar por aspiração e temperatura de 34,5°C, qual a conduta?", "posPcrOk": "Ventilação protetora (estratégia SDRA com PEEP titulada para SpO2 90–98%), reaquecimento controlado (<0,5°C/h se necessário) e UTI.", "posPcrDistratores": ["Administrar corticoides e antibióticos profiláticos de rotina para todos os afogamentos.", "Realizar reaquecimento ultrarrápido (>2°C/h) para atingir 37°C em 1 hora.", "Dar alta hospitalar após 2 horas se o paciente despertar."], "posPcrEspecifico": ["Manejo de lesão pulmonar aguda/SDRA: ventilação protetora (VC 6 mL/kg, pressão de platô < 30 cmH2O, PEEP titulada) e titular FiO2 para SpO2 90–98% (PaO2 60–105 mmHg).", "Evitar reaquecimento rápido (> 0,5°C/h) na hipotermia espontânea pós-RCE (AHA 2025, Classe 2b); manter controle de temperatura 32–37,5°C por ≥36h se comatoso.", "Sonda orogástrica para descompressão gástrica (água deglutida); antibióticos apenas se aspiração de água contaminada ou sinais clínicos de infecção (uso profilático de rotina tem benefício incerto).", "Monitorização neurológica em UTI e avaliação de trauma cervical se história de mergulho."]}, {"id": 5, "chocavel": false, "causa": "Acidose / H+ (H)", "titulo": "Cetoacidose Diabética", "ritmoIni": "pea_idio", "ritmoPiora": "asystole", "temp": 36.4, "abertura": "Mulher, 31 anos, DM1 sem insulina há 4 dias. Hálito cetônico, respiração de Kussmaul que evolui para apneia.", "exame": "EXAME FÍSICO: Desidratação severa, hálito cetônico marcante, abdome livre.", "pocus": "POCUS: Sem derrame pericárdico, sem líquido livre, sem dilatação de VD.", "lab": "LAB RÁPIDO: pH 6,82, HCO3 4 mEq/L, glicemia 640 mg/dL, cetonemia positiva.", "hist": "HISTÓRIA: DM tipo 1; suspendeu insulina há 4 dias por quadro viral.", "tratOk": "Corrigir acidemia extrema com Bicarbonato de Sódio IV + hidratação venosa vigorosa.", "distratores": ["Descompressão torácica bilateral com agulha.", "Reaquecimento ativo com ECLS.", "Trombólise sistêmica com Tenecteplase."], "posPcrPergunta": "No pós-RCE da cetoacidose diabética grave, qual cuidado é crítico ao iniciar insulina regular IV?", "posPcrOk": "Checar e repor Potássio rigorosamente antes/durante a insulina contínua, evitar hipoglicemia (<70 mg/dL) e manter ventilação compensatória se acidemia grave.", "posPcrDistratores": ["Diminuir a glicemia para < 60 mg/dL em 30 minutos com bolus repetidos de insulina.", "Manter PaCO2 rigidamente em 45 mmHg mesmo com pH 6,90.", "Suspender hidratação venosa assim que atingir RCE."], "posPcrEspecifico": ["Protocolo de CAD em UTI: hidratação venosa com cristaloides, insulina regular em bomba (0,1 U/kg/h) SOMENTE após garantir K+ ≥ 3,3 mEq/L, e reposição agressiva de potássio.", "Controle glicêmico evitando hipoglicemia (< 70 mg/dL) e hiperglicemia persistente (> 180 mg/dL após resolução da CAD) (AHA 2025).", "Atenção à ventilação: o algoritmo AHA 2025 ressalva que a meta de PaCO2 35–45 mmHg aplica-se na AUSÊNCIA de acidemia grave (na CAD grave, manter ventilação-minuto adequada para compensação respiratória).", "Gasometrias e eletrólitos seriados a cada 2h, investigar fator precipitante (infecção) e monitorar edema cerebral."]}, {"id": 6, "chocavel": false, "causa": "Acidose / H+ (H)", "titulo": "Acidose Lática / Sepse", "ritmoIni": "asystole", "ritmoPiora": "asystole", "temp": 38.4, "abertura": "Homem, 68 anos, choque séptico abdominal refratário na UTI, entra em PCR monitorizada.", "exame": "EXAME FÍSICO: Pele moteada (livedo), febril (38,4 °C), abdome pós-operatório.", "pocus": "POCUS: Sem tamponamento e sem pneumotórax; ventrículo esquerdo hipocinético difuso.", "lab": "LAB RÁPIDO: pH 6,86, lactato 16 mmol/L, excesso de base -21.", "hist": "HISTÓRIA: Sepse de foco abdominal em uso de noradrenalina em dose máxima.", "tratOk": "Administrar Bicarbonato de Sódio IV para acidose grave e otimizar ventilação/perfusão.", "distratores": ["Pericardiocentese guiada por ultrassom.", "Trombólise sistêmica imediata.", "Administrar Cloreto de Potássio IV em bolus."], "posPcrPergunta": "Paciente em RCE após choque séptico abdominal (Temp 38,4°C). Qual o manejo prioritário pós-PCR?", "posPcrOk": "Controle do foco infeccioso + antimicrobianos de amplo espectro, vasopressores para PAM ≥ 65 mmHg e controle ativo da febre (≤ 37,5°C por ≥36h).", "posPcrDistratores": ["Tolerar febre de 38,5°C pois ajuda a combater a infecção pós-PCR.", "Usar dopamina como vasopressor de primeira escolha no choque séptico.", "Suspender antibióticos até resultado final de hemoculturas em 5 dias."], "posPcrEspecifico": ["Controle rigoroso de temperatura: febre pós-PCR piora gravemente a lesão cerebral — manter estratégia deliberada entre 32–37,5°C (prevenção ativa de febre) por pelo menos 36 horas (AHA 2025).", "Hemodinâmica: manter PAM ≥ 65 mmHg (noradrenalina como 1ª escolha no choque séptico; considerar vasopressina/inotrópico se disfunção miocárdica séptica ao POCUS).", "Controle cirúrgico/intervencionista do foco abdominal e antibioticoterapia empírica adequada; acompanhar clareamento do lactato e débito urinário.", "Monitorar glicemia (70–180 mg/dL) e avaliar terapia renal substitutiva se acidose refratária ou LRA."]}, {"id": 7, "chocavel": false, "causa": "Hiper/Hipocalemia (H)", "titulo": "Hipercalemia em DRC", "ritmoIni": "pea_idio", "ritmoPiora": "vf_coarse", "temp": 36.2, "abertura": "Homem, 62 anos, DRC dialítica, faltou às últimas 2 sessões. Encontrado arresponsivo no leito.", "exame": "EXAME FÍSICO: Fístula arteriovenosa em MSE, edema periférico, sem sinais de trauma.", "pocus": "POCUS: Coração sem derrame pericárdico, cava túrgida, pulmões congestos.", "lab": "LAB RÁPIDO: Potássio sérico 8,4 mEq/L, creatinina 11,2 mg/dL. [AHA 2025: cálcio/bicarb/insulina são Classe 2b — não pausar RCP!]", "hist": "ECG PRÉVIO: Onda T apiculada evoluindo para QRS largo (padrão sinusoidal).", "tratOk": "Manter RCP/epinefrina sem pausas + considerar Cálcio IV / Bicarbonato / Insulina-Glicose IV (sem β2 inalatório).", "distratores": ["Administrar β2-agonista inalatório isolado (Classe 3).", "Reposição rápida de Cloreto de Potássio IV.", "Descompressão torácica de emergência."], "posPcrPergunta": "Após RCE na hipercalemia severa em paciente dialítico, qual medida definitiva evita nova parada imediata?", "posPcrOk": "Hemodiálise de urgência, monitorização contínua de ECG, glicoinsulina com vigilância de hipoglicemia e evitar fluidos com potássio.", "posPcrDistratores": ["Aguardar a sessão ambulatorial de diálise da semana seguinte.", "Infundir Ringer Lactato em grande volume para forçar diurese.", "Suspender monitorização cardíaca após normalizar a onda T."], "posPcrEspecifico": ["Acionar nefrologia imediatamente para HEMODIÁLISE DE URGÊNCIA (única medida definitiva para remoção rápida de potássio na DRC anúrica).", "Enquanto prepara a diálise: estabilização de membrana (gluconato de cálcio 10% se alterações persistentes no ECG), shift intracelular (glicoinsulina com monitoramento estrito de glicemia capilar para evitar hipoglicemia < 70 mg/dL) e bicarbonato se acidose metabólica.", "Proteger o membro da fístula arteriovenosa (não puncionar nem aferir PNI no MSE).", "Monitorização contínua de ECG 12D e dosagens seriadas de K+ a cada 1–2 horas."]}, {"id": 8, "chocavel": false, "causa": "Hiper/Hipocalemia (H)", "titulo": "Hipocalemia Severa", "ritmoIni": "pea_agonal", "ritmoPiora": "vf_coarse", "temp": 36.5, "abertura": "Mulher, 49 anos, diarreia profusa há 5 dias e uso abusivo de diurético de alça. Evolui com PCR.", "exame": "EXAME FÍSICO: Sinais de desidratação, fraqueza muscular ascendente prévia à PCR.", "pocus": "POCUS: Sem derrame pericárdico ou pneumotórax.", "lab": "LAB RÁPIDO: Potássio 1,7 mEq/L e Magnésio 1,0 mg/dL.", "hist": "ECG PRÉVIO: Infradesnivelamento de ST, onda U proeminente e QT longo.", "tratOk": "Reposição controlada de Potássio (KCl diluído IV) + Sulfato de Magnésio IV.", "distratores": ["Gluconato de cálcio + insulina regular IV.", "Descompressão torácica imediata.", "Trombólise sistêmica com Alteplase."], "posPcrPergunta": "No pós-RCE da hipocalemia severa (K+ 1,7 e Mg2+ 1,0), qual cuidado de segurança é essencial?", "posPcrOk": "Reposição de KCl sempre em bomba de infusão (≤20–40 mEq/h em acesso adequado), corrigir Magnésio simultaneamente e suspender furosemida.", "posPcrDistratores": ["Injetar KCl 19,1% puro em bolus rápido para normalizar K+ em 2 minutos.", "Corrigir apenas o potássio e ignorar a hipomagnesemia.", "Infundir grandes volumes de soro glicosado isolado (estimula insulina endógena)."], "posPcrEspecifico": ["Reposição endovenosa controlada de KCl em bomba de infusão (evitar soluções glicosadas que desviam K+ para o intracelular); preferir acesso central se concentração > 60 mEq/L ou velocidade > 20 mEq/h.", "Corrigir obrigatoriamente a hipomagnesemia (Sulfato de Magnésio IV), pois sem magnésio a hipocalemia torna-se refratária à reposição.", "Suspender diuréticos espoliadores (furosemida), tratar a causa da diarreia e dosar K+/Mg2+ a cada 2–4 horas.", "Vigilância eletrocardiográfica contínua (risco de Torsades de Pointes/arritmias ventriculares até normalização do QT)."]}, {"id": 9, "chocavel": false, "causa": "Hipotermia (H)", "titulo": "Hipotermia Ambiental (<30°C)", "ritmoIni": "pea_brady", "ritmoPiora": "asystole", "hipotermia": true, "temp": 27.1, "abertura": "Homem, 50 anos, resgatado após madrugada chuvosa e fria. Pele gelada, rigidez muscular, sem pulso.", "exame": "EXAME FÍSICO: Temperatura central esofágica 27,1 °C, extremidades gélidas.", "pocus": "POCUS: Atividade mecânica cardíaca quase ausente; sem derrame pericárdico.", "lab": "LAB RÁPIDO: K+ 4,1 mEq/L. [AHA 2025: ETCO2 não prevê desfecho; usar escore HOPE/ICE e adiar epinefrina se <30°C.]", "hist": "HISTÓRIA: Exposição ambiental prolongada ao frio úmido.", "tratOk": "Reaquecimento ativo imediato (fluidos aquecidos IV / manta térmica / ECLS se disponível) mantendo RCP contínua.", "distratores": ["Encerrar RCP imediatamente por rigidez muscular.", "Doses dobradas de epinefrina a cada minuto.", "Pericardiocentese subxifoide."], "posPcrPergunta": "No pós-RCE da hipotermia grave (27,1°C), qual cuidado evita lesão neurológica e instabilidade no reaquecimento (AHA 2025)?", "posPcrOk": "Reaquecimento controlado (<5°C/h em ECLS; pós-RCE evitar reaquecimento >0,5°C/h até normotermia), prevenir febre por ≥36h e atrasar neuroprognóstico.", "posPcrDistratores": ["Reaquecer o paciente a 8°C/hora até atingir 39°C.", "Definir mau prognóstico neurológico definitivo nas primeiras 12 horas.", "Manter o paciente sem monitorização de temperatura central (esofágica/vesical)."], "posPcrEspecifico": ["Reaquecimento controlado com monitorização contínua de temperatura central (esofágica/vesical): evitar hipertermia de rebote e evitar reaquecimento excessivamente rápido (AHA 2025: em ECLS < 5°C/h; no pós-RCE espontaneamente hipotérmico evitar > 0,5°C/h).", "Após atingir meta de temperatura (32–37,5°C), manter controle deliberado por pelo menos 36 horas se o paciente não seguir comandos.", "Monitorar 'afterdrop' térmico, arritmias de reaquecimento, coagulopatia e distúrbios eletrolíticos (K+, glicemia).", "Neuroprognóstico multimodal SOMENTE ≥ 72 horas APÓS atingir normotermia e suspender sedativos (nunca precoce na hipotermia)."]}, {"id": 10, "chocavel": false, "causa": "Hipotermia (H)", "titulo": "Hipotermia em Grande Queimado", "ritmoIni": "asystole", "ritmoPiora": "asystole", "hipotermia": true, "temp": 28.2, "abertura": "Mulher, 38 anos, 50% SCQ queimada, transporte longo sem proteção térmica. Chega em PCR.", "exame": "EXAME FÍSICO: Temperatura central 28,2 °C; extensas queimaduras de 2º e 3º graus.", "pocus": "POCUS: Sem pneumotórax ou tamponamento.", "lab": "LAB RÁPIDO: pH 7,18, K+ 4,8 mEq/L. [AHA 2025: priorizar reaquecimento; adiar epinefrina se <30°C.]", "hist": "HISTÓRIA: Transporte inter-hospitalar de 3h sem manta térmica.", "tratOk": "Reaquecimento ativo interno e externo (cristaloides aquecidos, ar aquecido, avaliar ECLS) + RCP contínua.", "distratores": ["Pericardiocentese de alívio.", "Trombolítico sistêmico IV.", "Administrar Naloxona 2 mg IV."], "posPcrPergunta": "No pós-RCE da paciente grande queimada (50% SCQ) com hipotermia, qual o foco integrado em UTI?", "posPcrOk": "Isolamento térmico e ambiente aquecido, ressuscitação volêmica guiada (Parkland/diurese) mantendo PAM ≥ 65 mmHg e proteção de via aérea.", "posPcrDistratores": ["Induzir hipotermia terapêutica a 32°C por 48 horas apesar das queimaduras.", "Restringir fluidos IV completamente para evitar edema.", "Usar succinilcolina de rotina se precisar reintubar após o 3º dia."], "posPcrEspecifico": ["Manter ambiente aquecido, cobertura estéril seca e fluidos aquecidos para alcançar e manter normotermia (36–37,5°C), prevenindo febre e evitando hipotermia recorrente.", "Ressuscitação volêmica criteriosa com Ringer Lactato aquecido guiada por diurese (0,5 mL/kg/h) e PAM ≥ 65 mmHg.", "Avaliar lesão inalatória (broncoscopia/carboxi-hemoglobina), manter tubo bem fixado (edema de via aérea) e analgesia/sedação adequadas.", "Transferência para Centro de Tratamento de Queimados (CTQ) após estabilização pós-PCR; lembrar de evitar succinilcolina após 48–72h da queimadura (risco de hipercalemia fatal)."]}, {"id": 11, "chocavel": false, "causa": "Pneumotórax Hipertensivo (T)", "titulo": "Trauma Torácico Fechado", "ritmoIni": "pea_tachy", "ritmoPiora": "pea_agonal", "temp": 36.3, "abertura": "Homem, 34 anos, queda de altura. Dispneia súbita, hipotensão severa e parada em sala vermelha.", "exame": "EXAME FÍSICO: Turgência jugular, desvio de traqueia para a esquerda, MV abolido e hipertimpanismo à direita.", "pocus": "POCUS PULMONAR: Ausência de deslizamento pleural (sinal da estratosfera) em hemitórax direito.", "lab": "LAB RÁPIDO: SpO2 indetectável pré-PCR; Hb 12,8 g/dL.", "hist": "HISTÓRIA: Queda de 4 metros com contusão em hemitórax direito.", "tratOk": "Descompressão torácica imediata (toracocentese de alívio) seguida de drenagem pleural.", "distratores": ["Trombólise sistêmica com Tenecteplase.", "Bicarbonato de sódio 8,4% IV.", "Pericardiocentese guiada por ultrassom."], "posPcrPergunta": "Após toracocentese de alívio e RCE, qual procedimento é obrigatório para evitar recidiva sob ventilação mecânica?", "posPcrOk": "Drenagem pleural definitiva em selo d'água (toracostomia) + radiografia/TC de tórax e TC de corpo inteiro para rastreio de trauma.", "posPcrDistratores": ["Manter apenas o jelco de punção por 48 horas sem dreno de tórax.", "Retirar o jelco imediatamente após o RCE sem drenar o tórax.", "Aumentar a PEEP para 16 cmH2O antes da drenagem definitiva."], "posPcrEspecifico": ["Drenagem pleural definitiva em selo d'água (5º espaço intercostal, linha axilar anterior/média) imediatamente após o RCE — a descompressão por agulha é apenas temporária.", "Confirmar reexpansão pulmonar (RX de tórax e POCUS) e monitorar débito sanguíneo do dreno (avaliar hemotórax associado).", "TC cabeça-tórax-abdome-pelve pós-estabilização (AHA 2025, Classe 2b) para rastrear contusão pulmonar, lesões de coluna/TCE e fraturas de arcos costais.", "Ventilação protetora (VC 6 mL/kg, evitar altas pressões) e analgesia multimodal."]}, {"id": 12, "chocavel": false, "causa": "Pneumotórax Hipertensivo (T)", "titulo": "Pós-Punção de Subclávia", "ritmoIni": "pea_tachy", "ritmoPiora": "asystole", "temp": 36.8, "abertura": "Mulher, 60 anos, em VM, para 8 minutos após tentativa difícil de acesso central em subclávia esquerda.", "exame": "EXAME FÍSICO: Enfisema subcutâneo à esquerda, MV abolido à esquerda, pressão de pico altíssima.", "pocus": "POCUS PULMONAR: Sem deslizamento pleural à esquerda (pneumotórax volumoso).", "lab": "LAB RÁPIDO: Eletrólitos normais, Hb 11,0 g/dL.", "hist": "HISTÓRIA: Múltiplas punções em veia subclávia esquerda há 10 minutos.", "tratOk": "Descompressão torácica de emergência em hemitórax esquerdo.", "distratores": ["Administrar Naloxona 2 mg IV.", "Gluconato de cálcio 10% IV.", "Iniciar transfusão maciça."], "posPcrPergunta": "No pós-RCE de pneumotórax iatrogênico sob ventilação mecânica, qual conduta garante segurança contínua?", "posPcrOk": "Drenagem pleural em selo d'água à esquerda, RX de tórax para checar tubo/dreno/cateter e checar queda das pressões de via aérea.", "posPcrDistratores": ["Tentar nova punção em subclávia contralateral sem ultrassom imediatamente.", "Clampear o dreno de tórax durante o transporte para a tomografia.", "Deixar FiO2 em 100% por 48 horas mesmo com SpO2 100%."], "posPcrEspecifico": ["Drenagem pleural definitiva à esquerda em selo d'água (nunca clampear dreno com fístula aérea ativa).", "Radiografia de tórax no leito confirmando reexpansão pulmonar, posição do tubo endotraqueal e checagem de eventual hemotórax.", "Revisar parâmetros ventilatórios (reduzir pressões de pico/platô) e titular FiO2 para SpO2 90–98% e PaCO2 35–45 mmHg.", "Se novo acesso central for necessário, realizar obrigatoriamente guiado por ultrassom (preferencialmente jugular interna) e realizar debriefing de segurança com a equipe (AHA 2025)."]}, {"id": 13, "chocavel": false, "causa": "Tamponamento Cardíaco (T)", "titulo": "Ferimento em Zona de Ziedler", "ritmoIni": "pea_tachy", "ritmoPiora": "asystole", "temp": 36.0, "abertura": "Homem, 26 anos, ferimento por arma branca em 4º EIC esquerdo. Perde pulso central na admissão.", "exame": "EXAME FÍSICO: Tríade de Beck — turgência jugular, bulhas cardíacas abafadas, MV presente bilateral.", "pocus": "POCUS CARDÍACO: Volumoso derrame pericárdico com colabamento diastólico de VD.", "lab": "LAB RÁPIDO: Hb 11,4 g/dL, lactato 6,8 mmol/L.", "hist": "HISTÓRIA: Perfuração precordial por arma branca há 15 minutos.", "tratOk": "Pericardiocentese de alívio imediata (ou toracotomia de reanimação) para descomprimir o pericárdio.", "distratores": ["Trombólise sistêmica de emergência.", "Descompressão pleural bilateral.", "Administrar Bicarbonato de Sódio IV."], "posPcrPergunta": "Paciente atingiu RCE após pericardiocentese de alívio em ferimento precordial. Qual o passo definitivo?", "posPcrOk": "Encaminhamento cirúrgico imediato (toracotomia/esternotomia) para rafia da lesão cardíaca, mantendo pré-carga e PAM ≥ 65 mmHg.", "posPcrDistratores": ["Manter apenas observação clínica em enfermaria pois o sangue já foi aspirado.", "Aplicar PEEP alta (15 cmH2O) para conter sangramento pericárdico.", "Iniciar anticoagulação plena para evitar trombo no pericárdio."], "posPcrEspecifico": ["Tratamento cirúrgico definitivo imediato (cardiorrafia em centro cirúrgico) — a pericardiocentese no trauma penetrante é ponte temporária devido ao risco de novo tamponamento por coágulos.", "Manter pré-carga adequada (expansão volêmica/hemocomponentes conforme necessidade) e evitar pressões intratorácicas elevadas na ventilação mecânica.", "Ecocardiografia transesofágica ou transtorácica no pós-operatório para excluir lesões valvares ou de septo.", "Controle normotérmico (36–37,5°C) evitando coagulopatia, e cuidados intensivos pós-PCR com meta PAM ≥ 65 mmHg."]}, {"id": 14, "chocavel": false, "causa": "Tamponamento Cardíaco (T)", "titulo": "Derrame Neoplásico Maciço", "ritmoIni": "pea_brady", "ritmoPiora": "pea_agonal", "temp": 36.6, "abertura": "Mulher, 58 anos, neoplasia pulmonar avançada, evolui com choque obstrutivo e PCR em AESP.", "exame": "EXAME FÍSICO: Turgência jugular marcante, bulhas hipofonéticas, pulso paradoxal pré-PCR.", "pocus": "POCUS CARDÍACO: Derrame pericárdico circunferencial volumoso com colapso de câmaras direitas.", "lab": "LAB RÁPIDO: Eletrólitos normais, pH 7,28.", "hist": "HISTÓRIA: Adenocarcinoma pulmonar com derrame pericárdico em acompanhamento.", "tratOk": "Pericardiocentese de emergência guiada por ultrassom.", "distratores": ["Reposição de KCl e Sulfato de Magnésio IV.", "Administrar Flumazenil IV.", "Reaquecimento ativo com ECLS."], "posPcrPergunta": "No pós-RCE de tamponamento neoplásico drenado, quais medidas evitam recidiva e respeitam a ética clínica (AHA 2025)?", "posPcrOk": "Manter cateter pericárdico (pigtail), ecocardiograma seriado, avaliar janela pericárdica e alinhar objetivos de cuidado/diretivas com a família.", "posPcrDistratores": ["Retirar o cateter pericárdico imediatamente na sala de emergência.", "Evitar conversar com a família sobre prognóstico e objetivos de cuidado.", "Administrar diurético em alta dose para secar o derrame pericárdico."], "posPcrEspecifico": ["Manter cateter de drenagem pericárdica (pigtail) até débito mínimo (< 25–50 mL/24h) com ecocardiograma seriado à beira do leito; discutir janela pericárdica com cirurgia torácica.", "Enviar líquido pericárdico para citologia oncótica e bioquímica; evitar depleção volêmica abrupta (diuréticos).", "Comunicação precoce, regular e transparente com a família/equipe de oncologia e cuidados paliativos sobre metas terapêuticas e diretivas antecipadas (AHA 2025 — Ética e Pós-PCR).", "Controle de temperatura (32–37,5°C por ≥36h) se comatosa e avaliação estruturada de sofrimento emocional para paciente e cuidadores."]}, {"id": 15, "chocavel": false, "causa": "Toxinas (T)", "titulo": "Overdose de Opioides", "ritmoIni": "asystole", "ritmoPiora": "asystole", "temp": 35.9, "abertura": "Homem, 33 anos, encontrado em banheiro com seringas. Evoluiu de parada respiratória para PCR.", "exame": "EXAME FÍSICO: Pupilas puntiformes (miose extrema), marcas recentes de punção venosa em antebraço.", "pocus": "POCUS: Sem derrame pericárdico, sem pneumotórax, sem líquido livre.", "lab": "LAB RÁPIDO: Glicemia 98 mg/dL, acidose respiratória (PaCO2 78 mmHg).", "hist": "HISTÓRIA: Encontrado com ampolas/seringas de opioide. [AHA 2025: Naloxona razoável sem pausar RCP.]", "tratOk": "Administrar Naloxona IV/IO/IM sem interromper a RCP de alta qualidade e garantir ventilação eficaz.", "distratores": ["Administrar Flumazenil 1 mg IV (sem papel na PCR).", "Realizar toracocentese de alívio.", "Iniciar transfusão maciça."], "posPcrPergunta": "No pós-RCE por overdose de opioides, qual recomendação explícita consta nas Diretrizes AHA 2025?", "posPcrOk": "Monitorar recorrência de depressão respiratória (meia-vida curta da naloxona), considerar infusão contínua e fornecer naloxona + orientação na alta (Classe 1).", "posPcrDistratores": ["Dar alta imediata após 30 minutos pois a naloxona já reverteu o opioide.", "Administrar Flumazenil em rotina para garantir despertar completo.", "Não ofertar encaminhamento psicossocial para evitar estigmatização."], "posPcrEspecifico": ["Vigilância prolongada da ventilação: a naloxona tem meia-vida mais curta (30–90 min) que muitos opioides (metadona, fentanil de liberação prolongada) — titular doses adicionais ou infusão contínua (2/3 da dose de despertar por hora).", "Corrigir acidose respiratória gradualmente buscando PaCO2 35–45 mmHg e SpO2 90–98%; rastrear lesão pulmonar aguda não cardiogênica e rabdomiólise.", "Recomendação AHA 2025 (Classe 1): na alta hospitalar, fornecer antagonista de opioides (naloxona) para uso domiciliar com instruções ao paciente/familiares, além de intervenção psicossocial e encaminhamento a programa de tratamento.", "Se permanecer comatoso (lesão hipóxico-isquêmica), iniciar controle de temperatura (32–37,5°C por ≥36h) e EEG."]}, {"id": 16, "chocavel": false, "causa": "Toxinas (T)", "titulo": "Intoxicação por Betabloqueador", "ritmoIni": "pea_brady", "ritmoPiora": "asystole", "temp": 36.1, "abertura": "Mulher, 41 anos, ingestão intencional de grande quantidade de propranolol. Bradicardia extrema evolui para AESP.", "exame": "EXAME FÍSICO: Pele fria, bradicardia extrema precedendo a PCR, sem sinais focais.", "pocus": "POCUS: Hipocontratilidade global severa sem derrame pericárdico.", "lab": "LAB RÁPIDO: Glicemia 58 mg/dL, K+ 4,5 mEq/L.", "hist": "HISTÓRIA: Familiares trouxeram 4 cartelas vazias de propranolol 40 mg.", "tratOk": "Terapia com Insulina em alta dose (1 U/kg IV + glicose) + Glucagon IV + considerar ECLS se refratário.", "distratores": ["Administrar Flumazenil IV.", "Realizar toracocentese de alívio.", "Trombólise sistêmica com Alteplase."], "posPcrPergunta": "No pós-RCE de intoxicação por propranolol em terapia com insulina em alta dose (HIET), o que monitorar rigorosamente?", "posPcrOk": "Glicemia capilar frequente (risco de hipoglicemia grave), potássio sérico (hipocalemia), sobrecarga volêmica, QRS no ECG e PAM ≥ 65 mmHg.", "posPcrDistratores": ["Suspender insulina e vasopressores imediatamente assim que houver RCE.", "Iniciar emulsão lipídica IV de rotina como terapia de primeira linha.", "Indicar hemodiálise de urgência pois o propranolol é altamente dialisável."], "posPcrEspecifico": ["Manter terapia com insulina em alta dose (HIET: 1–10 U/kg/h) e vasopressores (noradrenalina/epinefrina) até eliminação do fármaco, mantendo PAM ≥ 65 mmHg; acionar VA-ECMO se choque cardiogênico refratário (AHA 2025, Classe 2a).", "Monitorização protocolizada de glicemia (a cada 30–60 min, evitar < 70 mg/dL), potássio sérico (risco de hipocalemia por shift) e balanço hídrico.", "Atenção ao propranolol: bloqueia canais de sódio — monitorar alargamento de QRS no ECG 12D (tratar com bicarbonato de sódio se QRS > 100 ms) e convulsões.", "Avaliação psiquiátrica estruturada após estabilização clínica e suporte emocional antes da alta (AHA 2025)."]}, {"id": 17, "chocavel": false, "causa": "Trombose Pulmonar / TEP (T)", "titulo": "TEP Maciço Pós-Operatório", "ritmoIni": "pea_tachy", "ritmoPiora": "asystole", "temp": 36.9, "abertura": "Mulher, 64 anos, 7º PO de fêmur, dispneia súbita ao deambular seguida de síncope e PCR.", "exame": "EXAME FÍSICO: Edema assimétrico e empastamento em panturrilha direita, turgência jugular.", "pocus": "POCUS CARDÍACO: Ventrículo direito extremamente dilatado (VD > VE, sinal de McConnell).", "lab": "LAB RÁPIDO: Hipoxemia grave pré-PCR, lactato 7,4 mmol/L.", "hist": "HISTÓRIA: Pós-operatório de fratura de fêmur sem profilaxia antitrombótica regular.", "tratOk": "Fibrinólise sistêmica de emergência (Alteplase/Tenecteplase IV) ou embolectomia / ECLS mantendo RCP.", "distratores": ["Pericardiocentese subxifoide.", "Administrar Gluconato de Cálcio IV.", "Descompressão torácica bilateral."], "posPcrPergunta": "No pós-RCE de TEP maciço submetido a fibrinólise sistêmica (7º PO de fêmur), qual o manejo crítico?", "posPcrOk": "Vigilância rigorosa de sangramento (inclusive TC de crânio se alteração neurológica), evitar hipervolemia (proteger VD), manter PAM ≥ 65 mmHg e anticoagulação no momento seguro.", "posPcrDistratores": ["Infundir 3 litros de soro fisiológico rápido para encher o ventrículo direito.", "Usar PEEP muito elevada (16 cmH2O) para melhorar a oxigenação.", "Ignorar o risco hemorrágico pós-operatório pois a cirurgia já tem 7 dias."], "posPcrEspecifico": ["Proteção do Ventrículo Direito (VD): evitar sobrecarga volêmica (piora a distensão de VD e desvia o septo), manter PAM ≥ 65 mmHg com vasopressor precoce (noradrenalina) e evitar hipoxemia/hipercapnia/PEEP alta (aumentam resistência vascular pulmonar).", "Vigilância hemorrágica intensa pós-trombólise (sítio cirúrgico de fêmur, hematócrito seriado e exame neurológico/TC de crânio para excluir hemorragia intracraniana).", "Confirmar/estratificar com angiotomografia de tórax e ecocardiograma à beira do leito; iniciar anticoagulação (heparina não fracionada em bomba) assim que seguro pós-fibrinólise.", "Controle de temperatura normotérmico/criterioso (evitar hipotermia profunda que piora sangramento pós-trombólise) por ≥36h se comatosa."]}, {"id": 18, "chocavel": false, "causa": "Trombose Pulmonar / TEP (T)", "titulo": "TEP em Viagem Prolongada", "ritmoIni": "pea_tachy", "ritmoPiora": "pea_agonal", "temp": 36.5, "abertura": "Homem, 52 anos, desembarcou de voo de 14 horas com dor torácica pleurítica e caiu em PCR.", "exame": "EXAME FÍSICO: Cianose, panturrilha esquerda edemaciada, MV preservado bilateral.", "pocus": "POCUS: Trombo em veia femoral esquerda e dilatação aguda importante de ventrículo direito.", "lab": "LAB RÁPIDO: D-dímero muito elevado, PaO2 49 mmHg.", "hist": "HISTÓRIA: Imobilização prolongada em voo internacional de 14 horas.", "tratOk": "Fibrinólise sistêmica IV (ou trombectomia / VA-ECMO) associada à RCP contínua.", "distratores": ["Reaquecimento ativo com fluidos aquecidos.", "Administrar Naloxona IV.", "Reposição rápida de Cloreto de Potássio IV."], "posPcrPergunta": "No pós-RCE deste paciente com TEP confirmado e sobrecarga de VD, qual a conduta de imagem e suporte?", "posPcrOk": "AngioTC de tórax + ecocardiograma, anticoagulação plena, suporte vasopressor (PAM ≥ 65 mmHg) e ventilação com baixa PEEP/SpO2 90–98%.", "posPcrDistratores": ["Suspender anticoagulação após 24 horas se houver melhora do POCUS.", "Realizar angiografia coronária de emergência antes de estabilizar o VD.", "Manter hiperóxia (FiO2 100% contínua) por 24 horas."], "posPcrEspecifico": ["Estabilização de VD: titular FiO2 para SpO2 90–98% (evitando hipoxemia que causa vasoconstrição pulmonar hipóxica), manter normocapnia (PaCO2 35–45 mmHg) e PEEP baixa.", "Anticoagulação sistêmica plena (HNF IV titulada por TTPA inicialmente) e avaliação por time de TEP (PERT) para embolectomia mecânica ou VA-ECMO se choque refratário.", "AngioTC de artérias pulmonares e Doppler venoso de MMII; TC de crânio se queda/trauma ou sinais focais pós-trombólise.", "Planejamento de anticoagulação prolongada pós-alta e reabilitação cardiopulmonar/neurológica (AHA 2025)."]}, {"id": 19, "chocavel": false, "causa": "Trombose Coronária / IAM (T)", "titulo": "IAMCSST Anterior Extenso", "ritmoIni": "pea_idio", "ritmoPiora": "vf_coarse", "temp": 36.4, "abertura": "Homem, 59 anos, dor torácica típica em aperto há 1h. Entra em PCR na sala de emergência.", "exame": "EXAME FÍSICO: Sudorese fria intensa, sem sinais de pneumotórax ou sangramento.", "pocus": "POCUS CARDÍACO: Acinesia extensa de parede anterior do ventrículo esquerdo.", "lab": "LAB RÁPIDO: Troponina ultrassensível elevada, K+ 4,4 mEq/L.", "hist": "ECG PRÉVIO: Supra de ST de 5 mm de V1 a V6 registrado 3 minutos antes da parada.", "tratOk": "Acionar hemodinâmica imediata para angioplastia primária (ou fibrinólise / ECPR se refratário).", "distratores": ["Descompressão torácica bilateral.", "Administrar Flumazenil IV.", "Pericardiocentese de alívio."], "posPcrPergunta": "No pós-RCE de IAMCSST anterior extenso com choque cardiogênico, qual a conduta baseada na AHA 2025?", "posPcrOk": "Angiografia coronária de emergência tratando inicialmente apenas a lesão culpada, PAM ≥ 65 mmHg e considerar MCS temporário apenas se choque refratário.", "posPcrDistratores": ["Revascularizar todas as artérias com estenose > 50% no mesmo procedimento em choque.", "Aguardar 72 horas de controle de temperatura antes de ir à hemodinâmica.", "Evitar ECG de 12 derivações repetido pois já há troponina elevada."], "posPcrEspecifico": ["Angiografia coronária de emergência (Classe 1) independente do estado de coma; se doença multiarterial com choque cardiogênico, realizar ICP inicial apenas da artéria culpada (Classe 3: Nenhum benefício para multivaso imediata).", "Manejo do choque cardiogênico: manter PAM ≥ 65 mmHg, ecocardiograma seriado; suporte circulatório mecânico temporário apenas em casos altamente selecionados e refratários (Classe 2b).", "Controle de temperatura (32–37,5°C por ≥36h) se não seguir comandos verbais; evitar hiperglicemia (> 180 mg/dL) e hipoglicemia (< 70 mg/dL).", "Repetir ECG 12D após reperfusão e encaminhar para reabilitação cardíaca e avaliação psicossocial antes da alta."]}, {"id": 20, "chocavel": false, "causa": "Trombose Coronária / IAM (T)", "titulo": "IAM de Tronco de Coronária", "ritmoIni": "pea_agonal", "ritmoPiora": "vf_coarse", "temp": 36.3, "abertura": "Mulher, 67 anos, diabética, sudorese fria e dor epigástrica intensa evoluindo rapidamente para AESP.", "exame": "EXAME FÍSICO: Diaforese profusa, estertores bibasais, sem turgência jugular isolada.", "pocus": "POCUS CARDÍACO: Disfunção sistólica severa difusa de VE.", "lab": "LAB RÁPIDO: Troponina elevada, glicemia 210 mg/dL, K+ 4,7 mEq/L.", "hist": "ECG PRÉVIO: Supra de ST em aVR > 2 mm com infradesnivelamento difuso em 8 derivações.", "tratOk": "Estratégia de reperfusão coronária de emergência (angiografia/ICP ou trombólise) mantendo RCP de alta qualidade.", "distratores": ["Pericardiocentese de alívio.", "Reposição rápida de Cloreto de Potássio IV.", "Administrar Naloxona IV."], "posPcrPergunta": "Paciente em RCE com padrão de isquemia miocárdica grave (supra aVR + disfunção severa de VE) e glicemia 210 mg/dL. O que fazer?", "posPcrOk": "Angiografia coronária de emergência (evidência de isquemia miocárdica grave), manter PAM ≥ 65 mmHg e corrigir hiperglicemia (> 180 mg/dL).", "posPcrDistratores": ["Adiar cateterismo pois não há supra clássico de parede anterior.", "Deixar glicemia em 250 mg/dL para proteger o cérebro pós-PCR.", "Iniciar corticoides de rotina para tratar choque pós-PCR."], "posPcrEspecifico": ["Angiografia coronária de emergência (Classe 2a/1) indicada pela evidência de isquemia miocárdica grave (padrão de tronco/multiarterial) e disfunção ventricular severa.", "Controle glicêmico ativo evitando hiperglicemia (> 180 mg/dL) e hipoglicemia (< 70 mg/dL) (AHA 2025, Classe 2b).", "Suporte hemodinâmico (PAM ≥ 65 mmHg) guiado por ecocardiografia; avaliar suporte circulatório mecânico temporário se choque cardiogênico refratário.", "Controle de temperatura (32–37,5°C por ≥36h) se comatosa, EEG para descartar convulsões não convulsivas e prognóstico multimodal somente ≥ 72h."]}];
-
-  // =========================================================================
-  // MOTOR DE ÁUDIO CONTÍNUO POR RITMO (WEB AUDIO API)
-  // =========================================================================
-  let audioCtx = null;
-  let soundOn = true;
-  let rhythmLoopTimer = null;
-  let flatlineOsc = null;
-  let flatlineGain = null;
-  let activeSoundRhythm = "off";
-
-  function unlockAudio() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-  }
-
-  function playTone(freq, dur, type = "sine", vol = 0.08) {
-    if (!soundOn) return;
-    try {
-      unlockAudio();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
-    } catch (e) {}
-  }
-
-  function stopRhythmSound() {
-    if (rhythmLoopTimer) { clearInterval(rhythmLoopTimer); rhythmLoopTimer = null; }
-    if (flatlineOsc) { try { flatlineOsc.stop(); flatlineOsc.disconnect(); } catch (e) {} flatlineOsc = null; }
-    if (flatlineGain) { try { flatlineGain.disconnect(); } catch (e) {} flatlineGain = null; }
-    activeSoundRhythm = "off";
-  }
-
-  function syncRhythmSound(mode) {
-    if (!soundOn || mode === "off") { stopRhythmSound(); return; }
-    if (activeSoundRhythm === mode) return;
-    stopRhythmSound();
-    activeSoundRhythm = mode;
-
-    try {
-      unlockAudio();
-      if (mode === "asystole") {
-        flatlineOsc = audioCtx.createOscillator();
-        flatlineGain = audioCtx.createGain();
-        flatlineOsc.type = "sine";
-        flatlineOsc.frequency.value = 460;
-        flatlineGain.gain.value = 0.035;
-        flatlineOsc.connect(flatlineGain);
-        flatlineGain.connect(audioCtx.destination);
-        flatlineOsc.start();
-      } else if (mode === "vf_coarse" || mode === "vf_fine") {
-        let high = true;
-        rhythmLoopTimer = setInterval(() => {
-          playTone(high ? 980 : 720, 0.13, "square", 0.05);
-          high = !high;
-        }, 240);
-      } else if (mode === "pvt_mono" || mode === "pvt_poly") {
-        rhythmLoopTimer = setInterval(() => playTone(840, 0.055, "sawtooth", 0.045), 315);
-      } else if (mode === "pea_tachy") {
-        rhythmLoopTimer = setInterval(() => playTone(760, 0.06, "sine", 0.05), 508);
-      } else if (mode === "pea_brady") {
-        rhythmLoopTimer = setInterval(() => playTone(560, 0.11, "sine", 0.06), 1580);
-      } else if (mode === "pea_idio") {
-        rhythmLoopTimer = setInterval(() => playTone(420, 0.13, "triangle", 0.065), 1250);
-      } else if (mode === "pea_agonal") {
-        rhythmLoopTimer = setInterval(() => playTone(310, 0.22, "triangle", 0.06), 2700);
-      } else if (mode === "sinus") {
-        rhythmLoopTimer = setInterval(() => playTone(880, 0.07, "sine", 0.05), 695);
-      }
-    } catch (e) {}
-  }
-
-  function toggleSound() {
-    unlockAudio();
-    soundOn = !soundOn;
-    document.getElementById("btnSound").textContent = soundOn ? "SOM: ON" : "SOM: OFF";
-    if (soundOn) { playTone(660, 0.08); syncRhythmSound(ecgMode); }
-    else { stopRhythmSound(); }
-  }
-
-  setInterval(() => {
-    const d = new Date();
-    document.getElementById("monClock").textContent = `${d.toLocaleDateString("pt-BR")} | ${d.toLocaleTimeString("pt-BR")}`;
-  }, 1000);
-
-  // =========================================================================
-  // PERSONAGENS SVG (VIVO E MORTO)
-  // =========================================================================
-  const SVG_ALIVE = `
-    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="100" cy="100" r="88" fill="rgba(34,197,94,0.12)" stroke="#22c55e" stroke-width="2.5"/>
-      <polyline points="20,108 52,108 62,108 68,80 75,126 83,96 90,108 180,108" fill="none" stroke="rgba(34,197,94,0.35)" stroke-width="3"/>
-      <path d="M55 178 C55 138, 145 138, 145 178 Z" fill="#166534" stroke="#86efac" stroke-width="2"/>
-      <rect x="88" y="114" width="24" height="22" rx="8" fill="#f5c6a5"/>
-      <circle cx="100" cy="86" r="34" fill="#f5c6a5" stroke="#d49a73" stroke-width="2"/>
-      <path d="M67 80 C68 48, 132 48, 133 80 C124 64, 76 64, 67 80 Z" fill="#27272a"/>
-      <path d="M82 84 Q88 77 94 84" fill="none" stroke="#18181b" stroke-width="3" stroke-linecap="round"/>
-      <path d="M106 84 Q112 77 118 84" fill="none" stroke="#18181b" stroke-width="3" stroke-linecap="round"/>
-      <path d="M86 98 Q100 112 114 98" fill="none" stroke="#18181b" stroke-width="3" stroke-linecap="round"/>
-      <g class="heart-anim">
-        <path d="M150 56 C150 48, 138 46, 138 56 C138 66, 150 74, 150 74 C150 74, 162 66, 162 56 C162 46, 150 48, 150 56 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5"/>
-      </g>
-    </svg>
-    <div class="char-badge">PACIENTE VIVO (RCE + PÓS-PCR OK)</div>
-  `;
-
-  const SVG_DEAD = `
-    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="100" cy="100" r="88" fill="rgba(220,38,38,0.12)" stroke="#ef4444" stroke-width="2.5"/>
-      <line x1="18" y1="110" x2="182" y2="110" stroke="rgba(239,68,68,0.45)" stroke-width="3"/>
-      <g class="halo-anim">
-        <ellipse cx="100" cy="36" rx="26" ry="6" fill="none" stroke="#fca5a5" stroke-width="3"/>
-      </g>
-      <path d="M46 178 C48 134, 152 134, 154 178 Z" fill="#27272a" stroke="#71717a" stroke-width="2"/>
-      <rect x="88" y="114" width="24" height="22" rx="8" fill="#cbd5e1"/>
-      <circle cx="100" cy="86" r="34" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
-      <path d="M67 80 C68 48, 132 48, 133 80 C124 64, 76 64, 67 80 Z" fill="#18181b"/>
-      <line x1="81" y1="78" x2="93" y2="90" stroke="#7f1d1d" stroke-width="3.2" stroke-linecap="round"/>
-      <line x1="93" y1="78" x2="81" y2="90" stroke="#7f1d1d" stroke-width="3.2" stroke-linecap="round"/>
-      <line x1="107" y1="78" x2="119" y2="90" stroke="#7f1d1d" stroke-width="3.2" stroke-linecap="round"/>
-      <line x1="119" y1="78" x2="107" y2="90" stroke="#7f1d1d" stroke-width="3.2" stroke-linecap="round"/>
-      <line x1="89" y1="104" x2="111" y2="104" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-    <div class="char-badge">ÓBITO CONFIRMADO</div>
-  `;
-
-  // =========================================================================
-  // MOTOR DO JOGO (ETAPAS 1 A 7 • INCLUINDO PÓS-PCR INTERATIVO)
-  // =========================================================================
-  const RHYTHM_INFO = {
-    off:       { label: "Cabo de ECG desconectado", bpm: "--", cls: "", isShockable: false },
-    asystole:  { label: "ASSISTOLIA — NÃO CHOCÁVEL", bpm: "0", cls: "alert", isShockable: false },
-    pea_tachy: { label: "AESP TAQUICÁRDICA — NÃO CHOCÁVEL", bpm: "118", cls: "alert", isShockable: false },
-    pea_brady: { label: "AESP BRADICÁRDICA — NÃO CHOCÁVEL", bpm: "38", cls: "alert", isShockable: false },
-    pea_idio:  { label: "AESP IDIOVENTRICULAR — NÃO CHOCÁVEL", bpm: "48", cls: "alert", isShockable: false },
-    pea_agonal:{ label: "RITMO AGONAL — NÃO CHOCÁVEL", bpm: "22", cls: "alert", isShockable: false },
-    vf_coarse: { label: "⚡ FIBRILAÇÃO VENTRICULAR GROSSA — CHOCÁVEL!", bpm: "---", cls: "shock", isShockable: true },
-    vf_fine:   { label: "⚡ FIBRILAÇÃO VENTRICULAR FINA — CHOCÁVEL!", bpm: "---", cls: "shock", isShockable: true },
-    pvt_mono:  { label: "⚡ TV SEM PULSO MONOMÓRFICA — CHOCÁVEL!", bpm: "192", cls: "shock", isShockable: true },
-    pvt_poly:  { label: "⚡ TV POLIMÓRFICA / TORSADES — CHOCÁVEL!", bpm: "215", cls: "shock", isShockable: true },
-    sinus:     { label: "✓ RITMO SINUSAL — RCE OBTIDO (FASE PÓS-PCR)", bpm: "86", cls: "rosc", isShockable: false }
-  };
-
-  let st = {};
-  let timerInt = null;
-  let tempo = 40;
-  let ecgMode = "off";
-
-  const shockGrid = document.getElementById("shockGrid");
-  const nonShockGrid = document.getElementById("nonShockGrid");
-  CASOS.forEach((c, i) => {
-    const b = document.createElement("button");
-    b.className = "case-btn" + (c.chocavel ? " shock-card" : "");
-    b.innerHTML = `<div class="c-cat">${c.causa}</div><div class="c-name">${c.titulo}</div>`;
-    b.onclick = () => startGame(i, false);
-    if (c.chocavel) shockGrid.appendChild(b);
-    else nonShockGrid.appendChild(b);
-  });
-
-  function startRandom() { startGame(Math.floor(Math.random() * CASOS.length), true); }
-
-  function startGame(idx, oculto) {
-    unlockAudio();
-    playTone(520, 0.12);
-    const caso = CASOS[idx];
-    st = {
-      caso, oculto,
-      ciclo: 1,
-      ritmo: "off",
-      stepNum: 1,
-      tela: "step1_pulso",
-      rcpOk: false,
-      ecgLigado: false,
-      oxiPniLigado: false,
-      capnoLigado: false,
-      linhaRetaOk: false,
-      dispositivoO2: null,
-      ventConfigurada: false,
-      acessoTipo: null,
-      choques: 0,
-      epiDoses: 0,
-      ultCicloEpi: -2,
-      pistasVistas: 0,
-      causaTratada: false,
-      perfusao: 65,
-      etco2: 14,
-      errosPosPcr: 0,
-      logs: []
-    };
-
-    document.getElementById("screenHome").classList.add("hidden");
-    document.getElementById("screenEnd").classList.add("hidden");
-    document.getElementById("screenGame").classList.remove("hidden");
-    document.getElementById("btnAbort").classList.remove("hidden");
-    document.getElementById("pillMode").textContent = oculto ? "OCULTO" : (caso.chocavel ? "CHOCÁVEL" : "NÃO CHOCÁVEL");
-
-    addLog(caso.abertura, "latest");
-    addLog("Você assume a liderança da sala vermelha. Siga a ordem de prioridades do ACLS.", "");
-    render();
-  }
-
-  function addLog(text, type = "") {
-    st.logs.unshift({ text, type });
-    const feed = document.getElementById("logFeed");
-    feed.innerHTML = "";
-    st.logs.forEach((item, idx) => {
-      const div = document.createElement("div");
-      let cls = "log-entry ";
-      if (item.type) cls += item.type;
-      else if (idx === 0) cls += "latest";
-      else if (idx === 1) cls += "old-1";
-      else if (idx === 2) cls += "old-2";
-      else cls += "old-3";
-      div.className = cls;
-      div.textContent = item.text;
-      feed.appendChild(div);
-    });
-  }
-
-  function updateHUD() {
-    ecgMode = st.ecgLigado ? st.ritmo : "off";
-    syncRhythmSound(ecgMode);
-
-    const info = RHYTHM_INFO[ecgMode];
-    const bar = document.getElementById("monAlertBar");
-    bar.textContent = info.label;
-    bar.className = "mon-top-bar" + (info.cls ? " " + info.cls : "");
-
-    document.getElementById("pillCycle").textContent = st.stepNum === 7 ? "PÓS-PCR" : `CICLO ${st.ciclo}/5`;
-    document.getElementById("stCycle").textContent = st.stepNum === 7 ? "PÓS-RCE" : `${st.ciclo} / 5`;
-    document.getElementById("stShocks").textContent = st.choques;
-    document.getElementById("stEpi").textContent = st.epiDoses;
-    document.getElementById("stPerf").textContent = st.stepNum === 7 ? "RCE ATIVO" : (st.rcpOk ? `${Math.max(0, st.perfusao)}%` : "SEM RCP");
-
-    for (let i = 1; i <= 7; i++) {
-      const el = document.getElementById("sp" + i);
-      if (i < st.stepNum) el.className = "step-pill done";
-      else if (i === st.stepNum) el.className = "step-pill " + (i === 7 ? "active-pos" : "active");
-      else el.className = "step-pill";
-    }
-
-    document.getElementById("mBpm").textContent = st.ecgLigado ? info.bpm : "--";
-    document.getElementById("mTemp").textContent = st.oxiPniLigado ? st.caso.temp.toFixed(1) : "--";
-
-    if (!st.oxiPniLigado) {
-      document.getElementById("mSpo2").textContent = "--";
-      document.getElementById("mPulse").textContent = "--";
-      document.getElementById("mPa1").textContent = "--/-- (--)";
-      document.getElementById("mPa2").textContent = "--/-- (--)";
-      document.getElementById("mPani").textContent = "--/--";
-      document.getElementById("mPam").textContent = "(--)";
-    } else if (st.ritmo === "sinus") {
-      document.getElementById("mSpo2").textContent = "95";
-      document.getElementById("mPulse").textContent = "86";
-      document.getElementById("mPa1").textContent = "112/72 (85)";
-      document.getElementById("mPa2").textContent = "112/72 (85)";
-      document.getElementById("mPani").textContent = "112/72";
-      document.getElementById("mPam").textContent = "(85)";
-    } else {
-      const pas = st.rcpOk ? Math.max(38, Math.round(st.perfusao * 0.92)) : 0;
-      const pad = st.rcpOk ? Math.max(16, Math.round(st.perfusao * 0.42)) : 0;
-      const pam = st.rcpOk ? Math.round((pas + 2 * pad) / 3) : 0;
-      document.getElementById("mSpo2").textContent = "S/P";
-      document.getElementById("mPulse").textContent = "0";
-      document.getElementById("mPa1").textContent = `${pas}/${pad} (${pam})`;
-      document.getElementById("mPa2").textContent = `${pas}/${pad} (${pam})`;
-      document.getElementById("mPani").textContent = `${pas}/${pad}`;
-      document.getElementById("mPam").textContent = `(${pam})`;
-    }
-
-    document.getElementById("mEtco2").textContent = st.capnoLigado
-      ? (st.ritmo === "sinus" ? "40" : (st.caso.hipotermia ? "9*" : st.etco2))
-      : "--";
-    document.getElementById("mResp").textContent = st.ventConfigurada
-      ? (st.ritmo === "sinus" ? "14" : (st.dispositivoO2 === "va" ? "10" : "6"))
-      : (st.oxiPniLigado ? "0" : "--");
-  }
-
-  function startTimer() {
-    clearInterval(timerInt);
-    tempo = 40;
-    drawTimer();
-    timerInt = setInterval(() => {
-      tempo -= 0.1;
-      if (tempo <= 0) {
-        clearInterval(timerInt);
-        playTone(180, 0.35, "sawtooth");
-        st.perfusao -= 25;
-        addLog("TEMPO ESGOTADO! A hesitação comprometeu a estabilidade do paciente (-25%).", "danger");
-        if (st.perfusao <= 0) derrota("INSTABILIDADE CRÍTICA: A demora sucessiva levou à falência circulatória irreversível.");
-        else render();
-      } else {
-        drawTimer();
-      }
-    }, 100);
-  }
-
-  function drawTimer() {
-    document.getElementById("timerFill").style.width = Math.max(0, (tempo / 40) * 100) + "%";
-    document.getElementById("monTimer").textContent = Math.ceil(tempo) + "s";
-  }
-
-  function renderOptions(titulo, opcoesArray, embaralhar = true) {
-    document.getElementById("choicesTitle").textContent = titulo;
-    const list = document.getElementById("actionsList");
-    list.innerHTML = "";
-    const arr = embaralhar ? [...opcoesArray].slice(0, 4).sort(() => Math.random() - 0.5) : [...opcoesArray].slice(0, 4);
-    arr.forEach(op => {
-      const b = document.createElement("button");
-      b.className = "act-btn";
-      b.innerHTML = `<strong>${op.t}</strong><small>${op.s}</small>`;
-      b.onclick = () => { clearInterval(timerInt); unlockAudio(); op.fn(); };
-      list.appendChild(b);
-    });
-    startTimer();
-  }
-
-  function entrarFasePosPcr(msgRce) {
-    st.ritmo = "sinus";
-    st.ecgLigado = true;
-    st.oxiPniLigado = true;
-    st.capnoLigado = true;
-    st.ventConfigurada = true;
-    st.stepNum = 7;
-    st.tela = "step7_oxig";
-    st.perfusao = 85;
-    playTone(523, 0.12); setTimeout(() => playTone(659, 0.18), 140);
-    addLog("✓ " + msgRce, "good");
-    addLog("FASE 7 — CUIDADOS PÓS-PCR INICIADOS (AHA 2025): O paciente alcançou RCE, mas ainda é crítico! Conduza a estabilização pós-parada.", "pos");
-    render();
-  }
-
-  function avancarCicloClinico() {
-    if (st.perfusao <= 0) {
-      derrota("PERFUSÃO CRÍTICA (0%): A soma de atrasos e erros levou à falência circulatória irreversível.");
-      return;
-    }
-
-    const isShockableNow = RHYTHM_INFO[st.ritmo].isShockable;
-
-    if (st.caso.chocavel) {
-      if (st.choques >= 2 && st.causaTratada && st.epiDoses >= 1) {
-        entrarFasePosPcr(`No Ciclo ${st.ciclo}, após ${st.choques} choques, epinefrina e terapia específica (${st.caso.causa}), o paciente organizou em Ritmo Sinusal com pulso central forte!`);
-        return;
-      }
-    } else {
-      const epiOk = st.caso.hipotermia ? true : (st.epiDoses >= 1);
-      const linhaOk = (st.ritmo !== "asystole") || st.linhaRetaOk;
-      if (st.causaTratada && st.ecgLigado && linhaOk && epiOk && !isShockableNow) {
-        entrarFasePosPcr(`No Ciclo ${st.ciclo}, seguindo o ACLS 2025 e revertendo a causa (${st.caso.causa}), o paciente recuperou pulso central forte!`);
-        return;
-      }
-    }
-
-    st.ciclo++;
-    if (st.ciclo > 5) {
-      derrota(`LIMITE DE 5 CICLOS ATINGIDO: Sem reversão efetiva (${st.caso.causa}), o paciente evoluiu a óbito.`);
-      return;
-    }
-
-    addLog(`--- INÍCIO DO CICLO ${st.ciclo}/5 (2 min) • Troca de socorrista e checagem de ritmo (<10s) ---`, "latest");
-    if (st.ciclo >= 4 && !st.causaTratada) {
-      st.ritmo = st.caso.ritmoPiora;
-      st.perfusao -= 10;
-      addLog(`ALERTA: Sem reversão definitiva, o ritmo evoluiu para ${RHYTHM_INFO[st.ritmo].label}!`, "danger");
-    }
-
-    st.tela = "step6_ciclo";
-    render();
-  }
-
-  function render() {
-    updateHUD();
-
-    // PASSO 1: RECONHECIMENTO DA PCR
-    if (st.tela === "step1_pulso") {
-      st.stepNum = 1; updateHUD();
-      renderOptions("PASSO 1 — RECONHECIMENTO DA PCR", [
-        { t: "Checar responsividade, respiração e pulso carotídeo (≤10s)", s: "Avaliação simultânea central + acionar equipe/carro.",
-          fn: () => { playTone(640, 0.1); st.tela = "step2_rcp"; addLog("Irresponsivo, apneico e sem pulso carotídeo em 7s. PCR confirmada!", "good"); render(); } },
-        { t: "Palpar pulso radial por 20 segundos", s: "Checagem periférica prolongada.",
-          fn: () => derrota("Pulso na PCR deve ser avaliado em artéria central (carotídea/femoral) em no máximo 10 segundos.") },
-        { t: "Solicitar gasometria e ECG 12D antes de tocar no paciente", s: "Aguardar exames laboratoriais.",
-          fn: () => derrota("Atraso crítico no reconhecimento da PCR. Nunca aguarde exames para iniciar RCP.") },
-        { t: "Colocar cateter nasal de O2 3 L/min e observar", s: "Conduta expectante.",
-          fn: () => derrota("Paciente em PCR sem RCP evoluiu rapidamente para morte cerebral.") }
-      ]);
-      return;
-    }
-
-    // PASSO 2: RCP
-    if (st.tela === "step2_rcp") {
-      st.stepNum = 2; updateHUD();
-      renderOptions("PASSO 2 — INICIAR RCP (DEFINIR FREQUÊNCIA E PROFUNDIDADE)", [
-        { t: "100–120 compressões/min • Profundidade 5–6 cm", s: "Superfície rígida + retorno total do tórax.",
-          fn: () => { playTone(680, 0.12); st.rcpOk = true; st.perfusao += 5; st.tela = "step3_M"; addLog("RCP de alta qualidade iniciada (100–120/min, 5–6 cm). Próxima ordem: Monitorização (M).", "good"); render(); } },
-        { t: "90 compressões/min • Profundidade 4 cm", s: "Compressões abaixo da meta (caminho subótimo).",
-          fn: () => { playTone(320, 0.2, "triangle"); st.rcpOk = true; st.perfusao -= 15; st.tela = "step3_M"; addLog("ATENÇÃO: RCP abaixo da meta (90/min, 4 cm) derrubou a perfusão (-15%). Siga para Monitorização (M).", "danger"); render(); } },
-        { t: "150 compressões/min • Profundidade > 7 cm", s: "Compressões excessivas e lesivas.",
-          fn: () => derrota("Frequência > 120/min impede enchimento cardíaco e profundidade > 6 cm causou trauma torácico grave.") },
-        { t: "Aguardar desfibrilador antes de comprimir", s: "Retardar compressões.",
-          fn: () => derrota("As compressões devem começar imediatamente após confirmar a PCR.") }
-      ]);
-      return;
-    }
-
-    // PASSO 3: M — MONITORIZAÇÃO
-    if (st.tela === "step3_M") {
-      st.stepNum = 3; updateHUD();
-      renderOptions("PASSO 3 (M) — MONITORIZAÇÃO INICIAL", [
-        { t: "Acoplar pás do monitor (ECG DII) + Oximetria/PNI/Temp", s: "Monitorização completa sem pausar >10s.",
-          fn: () => {
-            playTone(460, 0.12);
-            st.ecgLigado = true; st.oxiPniLigado = true; st.ritmo = st.caso.ritmoIni;
-            addLog(`Monitor conectado: ${RHYTHM_INFO[st.ritmo].label} | Temp: ${st.caso.temp.toFixed(1)} °C.`, "latest");
-            if (RHYTHM_INFO[st.ritmo].isShockable) { st.linhaRetaOk = true; st.tela = "step3_M_choque"; }
-            else if (st.ritmo === "asystole") { st.tela = "step3_M_linha"; }
-            else { st.linhaRetaOk = true; st.tela = "step4_O_dev"; }
-            render();
-          } },
-        { t: "Acoplar apenas pás do ECG (sem PNI/Temp agora)", s: "Caminho rápido: menos dados no monitor.",
-          fn: () => {
-            playTone(460, 0.12);
-            st.ecgLigado = true; st.ritmo = st.caso.ritmoIni;
-            addLog(`Apenas ECG conectado: ${RHYTHM_INFO[st.ritmo].label}.`, "clue");
-            if (RHYTHM_INFO[st.ritmo].isShockable) { st.linhaRetaOk = true; st.tela = "step3_M_choque"; }
-            else if (st.ritmo === "asystole") { st.tela = "step3_M_linha"; }
-            else { st.linhaRetaOk = true; st.tela = "step4_O_dev"; }
-            render();
-          } },
-        { t: "Aplicar choque às cegas de 200J antes de ver o monitor", s: "Desfibrilação empírica.",
-          fn: () => derrota("ERRO GRAVE: Nunca se desfibrila sem confirmar ritmo chocável (FV/TVSP) no monitor.") },
-        { t: "Pausar compressões por 30s para ausculta cardíaca", s: "Pausa prolongada na RCP.",
-          fn: () => derrota("Pausas > 10s zeram a pressão de perfusão coronariana e levam ao óbito.") }
-      ]);
-      return;
-    }
-
-    // RAMO CHOCÁVEL: 1º CHOQUE
-    if (st.tela === "step3_M_choque") {
-      st.stepNum = 3; updateHUD();
-      renderOptions("⚡ RITMO CHOCÁVEL DETECTADO! QUAL CONDUTA IMEDIATA?", [
-        { t: "⚡ DESFIBRILAR (200J bifásico), afastar todos e retomar RCP já", s: "Choque não sincronizado + 2 min de compressões sem checar pulso.",
-          fn: () => {
-            playTone(900, 0.25, "square");
-            st.choques++; st.perfusao += 15;
-            st.tela = "step4_O_dev";
-            addLog(`1º Choque (200J bifásico) aplicado com segurança! Compressões retomadas imediatamente. Siga para Oxigenação (O).`, "good");
-            render();
-          } },
-        { t: "Aplicar choque de 50J sincronizado (cardioversão)", s: "Energia baixa e modo sincronizado.",
-          fn: () => { playTone(210, 0.3, "sawtooth"); st.perfusao -= 20; st.tela = "step4_O_dev"; addLog("ERRO: FV/TVSP exigem DESFIBRILAÇÃO não sincronizada com 120–200J bifásico (-20% perfusão).", "danger"); render(); } },
-        { t: "Não chocar — fazer Epinefrina 1 mg IV antes do choque", s: "Atrasar desfibrilação em ritmo chocável.",
-          fn: () => derrota("ERRO GRAVE (AHA 2025): Em FV/TVSP, a desfibrilação precoce é prioridade absoluta. Epinefrina entra apenas após falha dos choques iniciais.") },
-        { t: "Chocar e pausar 20s para palpar pulso imediatamente", s: "Interrupção pós-choque.",
-          fn: () => { playTone(210, 0.3, "sawtooth"); st.choques++; st.perfusao -= 18; st.tela = "step4_O_dev"; addLog("ERRO: Nunca checar pulso logo após o choque! Retome RCP imediatamente por 2 min (-18% perfusão).", "danger"); render(); } }
-      ]);
-      return;
-    }
-
-    // RAMO ASSISTOLIA: PROTOCOLO DA LINHA RETA
-    if (st.tela === "step3_M_linha") {
-      st.stepNum = 3; updateHUD();
-      renderOptions("RAMO ASSISTOLIA — LINHA RETA NO MONITOR! QUAL AÇÃO?", [
-        { t: "Protocolo da Linha Reta (Cabos, Ganho, Derivação)", s: "Confirmar assistolia verdadeira antes de seguir.",
-          fn: () => { playTone(580, 0.12); st.linhaRetaOk = true; st.tela = "step4_O_dev"; addLog("CaGaDa checado: Assistolia verdadeira confirmada! Siga para Oxigenação (O).", "good"); render(); } },
-        { t: "⚡ Aplicar choque de 200J para tentar reiniciar o coração", s: "Desfibrilar linha reta.",
-          fn: () => derrota("ERRO FATAL DO ACLS: Assistolia NÃO é ritmo chocável. Chocar assistolia piora o dano miocárdico.") },
-        { t: "Ignorar protocolo da linha reta e seguir adiante", s: "Assumir assistolia sem checar cabos/ganho.",
-          fn: () => { playTone(220, 0.25, "sawtooth"); st.perfusao -= 15; st.tela = "step4_O_dev"; addLog("ATENÇÃO: Você pulou o Protocolo da Linha Reta (-15% perfusão). Risco de perder FV fina!", "danger"); render(); } },
-        { t: "Administrar Atropina 1 mg IV imediatamente", s: "Droga vagolítica.",
-          fn: () => derrota("Atropina não faz mais parte do algoritmo de assistolia/AESP no ACLS.") }
-      ]);
-      return;
-    }
-
-    // PASSO 4: O — OXIGENAÇÃO & VENTILAÇÃO
-    if (st.tela === "step4_O_dev") {
-      st.stepNum = 4; updateHUD();
-      renderOptions("PASSO 4 (O) — ESCOLHA O DISPOSITIVO DE OXIGENAÇÃO", [
-        { t: "BVM (AMBU) com reservatório a 15 L/min", s: "Via aérea básica com FiO2 ~100%.",
-          fn: () => { playTone(560, 0.1); st.dispositivoO2 = "bvm"; st.tela = "step4_O_freq"; addLog("BVM a 15 L/min acoplado. Escolha agora a relação compressão/ventilação.", "good"); render(); } },
-        { t: "Via Aérea Avançada (IOT / Supraglótico) + Capnografia", s: "Sem pausar compressões; ativa onda de ETCO2 no monitor.",
-          fn: () => {
-            playTone(600, 0.12); st.dispositivoO2 = "va"; st.capnoLigado = true; st.perfusao += 8; st.etco2 += 4; st.tela = "step4_O_freq";
-            addLog(st.caso.hipotermia ? "Via aérea avançada + capnografia instaladas. (AHA 2025: ETCO2 não prevê desfecho na hipotermia)." : `Via aérea avançada confirmada por capnografia (ETCO2: ${st.etco2} mmHg). Defina a ventilação:`, "good");
-            render();
-          } },
-        { t: "Cateter nasal de O2 a 3 L/min", s: "Baixo fluxo insuficiente na PCR.",
-          fn: () => { playTone(200, 0.3, "sawtooth"); st.dispositivoO2 = "bvm"; st.perfusao -= 18; st.tela = "step5_V_acesso"; addLog("ERRO: Cateter nasal 3 L/min é insuficiente (-18% perfusão). Siga para Acesso (V).", "danger"); render(); } },
-        { t: "Não ofertar oxigênio suplementar", s: "Manter ar ambiente.",
-          fn: () => { playTone(200, 0.3, "sawtooth"); st.perfusao -= 22; st.tela = "step5_V_acesso"; addLog("ERRO: Hipoxemia agravada sem O2 (-22% perfusão). Siga para Acesso (V).", "danger"); render(); } }
-      ]);
-      return;
-    }
-
-    if (st.tela === "step4_O_freq") {
-      st.stepNum = 4; updateHUD();
-      const isVA = st.dispositivoO2 === "va";
-      renderOptions(`PASSO 4 (O) — QUANTO VENTILAR (${isVA ? "VIA AÉREA AVANÇADA" : "BVM"})?`, isVA ? [
-        { t: "Compressões contínuas + 1 ventilação a cada 6s (10/min)", s: "Elevação visível do tórax (~500 mL).",
-          fn: () => { playTone(680, 0.12); st.ventConfigurada = true; st.perfusao += 6; st.tela = "step5_V_acesso"; addLog("Ventilação assíncrona ideal (1 vent/6s). Próxima ordem: Acesso Vascular (V).", "good"); render(); } },
-        { t: "Pausar compressões a cada 30 para dar 2 ventilações", s: "Pausa desnecessária mesmo intubado.",
-          fn: () => { playTone(210, 0.25, "sawtooth"); st.ventConfigurada = true; st.perfusao -= 12; st.tela = "step5_V_acesso"; addLog("Subótimo: intubado não deve pausar compressões (-12% perfusão). Siga para Acesso (V).", "danger"); render(); } },
-        { t: "Hiperventilar a 25/min com volume máximo", s: "Aumenta pressão intratorácica.",
-          fn: () => { playTone(190, 0.3, "sawtooth"); st.perfusao -= 25; st.tela = "step5_V_acesso"; addLog("ERRO GRAVE: Hiperventilação derrubou o retorno venoso (-25% perfusão). Siga para Acesso (V).", "danger"); render(); } },
-        { t: "1 ventilação a cada 18 segundos (~3/min)", s: "Hipoventilação severa.",
-          fn: () => { playTone(210, 0.25, "sawtooth"); st.perfusao -= 15; st.tela = "step5_V_acesso"; addLog("ERRO: Hipoventilação agravou acidose respiratória (-15% perfusão). Siga para Acesso (V).", "danger"); render(); } }
-      ] : [
-        { t: "30 compressões : 2 ventilações (1s cada)", s: "Elevação visível do tórax (~1/3 do AMBU).",
-          fn: () => { playTone(680, 0.12); st.ventConfigurada = true; st.perfusao += 5; st.tela = "step5_V_acesso"; addLog("Ventilação BVM 30:2 ajustada! Próxima ordem: Acesso Vascular (V).", "good"); render(); } },
-        { t: "15 compressões : 2 ventilações", s: "Relação pediátrica.",
-          fn: () => { playTone(210, 0.25, "sawtooth"); st.ventConfigurada = true; st.perfusao -= 12; st.tela = "step5_V_acesso"; addLog("Relação incorreta para adultos (-12% perfusão). Siga para Acesso (V).", "danger"); render(); } },
-        { t: "Hiperventilar rápido (25/min) apertando todo o AMBU", s: "Insuflação gástrica e queda do retorno venoso.",
-          fn: () => { playTone(190, 0.3, "sawtooth"); st.perfusao -= 25; st.tela = "step5_V_acesso"; addLog("ERRO: Hiperventilação derrubou a perfusão (-25%). Siga para Acesso (V).", "danger"); render(); } },
-        { t: "30 compressões : 5 ventilações rápidas", s: "Pausa longa nas compressões.",
-          fn: () => { playTone(210, 0.25, "sawtooth"); st.perfusao -= 18; st.tela = "step5_V_acesso"; addLog("ERRO: Pausa longa derrubou perfusão coronariana (-18%). Siga para Acesso (V).", "danger"); render(); } }
-      ]);
-      return;
-    }
-
-    // PASSO 5: V — ACESSO VASCULAR → DROGA INICIAL
-    if (st.tela === "step5_V_acesso") {
-      st.stepNum = 5; updateHUD();
-      renderOptions("PASSO 5 (V) — ESTABELECER ACESSO VASCULAR (AHA 2025)", [
-        { t: "Acesso Intravenoso (IV) periférico calibroso", s: "1ª escolha recomendada pelas Diretrizes AHA 2025.",
-          fn: () => { playTone(640, 0.12); st.acessoTipo = "iv"; st.tela = st.caso.chocavel ? "step6_ciclo" : "step5_V_droga"; if (st.caso.chocavel) { addLog("Acesso IV periférico obtido! Em ritmos chocáveis (AHA 2025), a Epinefrina entra após falha das tentativas iniciais de choque. Concluindo Ciclo 1...", "good"); avancarCicloClinico(); } else { addLog("Acesso IV periférico (18G) obtido sem pausar compressões! Escolha agora a medicação:", "good"); render(); } } },
-        { t: "Acesso Intraósseo (IO) direto sem tentar IV", s: "AHA 2025: IO é 2ª opção se IV falhar.",
-          fn: () => { playTone(320, 0.2, "triangle"); st.acessoTipo = "io"; st.perfusao -= 5; st.tela = st.caso.chocavel ? "step6_ciclo" : "step5_V_droga"; if (st.caso.chocavel) { addLog("Acesso IO obtido (AHA 2025 prefere IV primeiro). Concluindo Ciclo 1...", "clue"); avancarCicloClinico(); } else { addLog("Acesso IO obtido (AHA 2025 prefere IV primeiro). Escolha a medicação:", "clue"); render(); } } },
-        { t: "Pausar RCP para passar Acesso Venoso Central", s: "Interrompe compressões e atrasa droga.",
-          fn: () => { playTone(180, 0.35, "sawtooth"); st.acessoTipo = "iv"; st.perfusao -= 25; addLog("ERRO: Tentativa de acesso central pausou a RCP (-25% perfusão). Enfermagem garantiu IV periférico.", "danger"); if (st.caso.chocavel) avancarCicloClinico(); else { st.tela = "step5_V_droga"; render(); } } },
-        { t: "Usar via endotraqueal como 1ª escolha", s: "Absorção errática.",
-          fn: () => { playTone(200, 0.3, "sawtooth"); st.acessoTipo = "iv"; st.perfusao -= 15; addLog("ERRO: Via endotraqueal não é via de escolha (-15% perfusão). Acesso IV periférico obtido.", "danger"); if (st.caso.chocavel) avancarCicloClinico(); else { st.tela = "step5_V_droga"; render(); } } }
-      ]);
-      return;
-    }
-
-    if (st.tela === "step5_V_droga") {
-      st.stepNum = 5; updateHUD();
-      renderOptions("PASSO 5 (V) — MEDICAÇÃO INICIAL (NÃO CHOCÁVEL)", [
-        { t: "Epinefrina 1 mg IV/IO + flush 20 mL SF 0,9%",
-          s: st.caso.hipotermia ? "Cuidado (AHA 2025): se temp. <30°C, avaliar adiar." : "Dose padrão precoce em ritmos não chocáveis.",
-          fn: () => {
-            if (st.caso.hipotermia) { playTone(240, 0.22, "triangle"); st.perfusao -= 10; addLog("Temp. < 30°C: epinefrina pode acumular sem resposta. Avance para investigar e reaquecer!", "clue"); }
-            else { playTone(720, 0.12); st.epiDoses++; st.ultCicloEpi = st.ciclo; st.perfusao += 15; st.etco2 += 4; addLog("Epinefrina 1 mg + flush 20 mL aplicada! Agora investigue e trate a causa (5Hs/5Ts).", "good"); }
-            avancarCicloClinico();
-          } },
-        { t: "Adiar Epinefrina (apenas se Hipotermia <30°C)", s: "AHA 2025: razoável adiar até ≥30°C na hipotermia.",
-          fn: () => {
-            if (st.caso.hipotermia) { playTone(720, 0.12); st.perfusao += 10; addLog("Conduta alinhada à AHA 2025! Em hipotermia <30°C, adiar epinefrina evita toxicidade.", "good"); }
-            else { playTone(200, 0.3, "sawtooth"); st.perfusao -= 18; addLog("ERRO: Paciente não está hipotérmico — atrasar a 1ª Epinefrina piora o prognóstico (-18%).", "danger"); }
-            avancarCicloClinico();
-          } },
-        { t: "Amiodarona 300 mg IV em bolus", s: "Antiarrítmico para FV/TVSP refratária.",
-          fn: () => { playTone(190, 0.3, "sawtooth"); st.perfusao -= 20; addLog("ERRO: Amiodarona não tem indicação em assistolia/AESP (-20% perfusão).", "danger"); avancarCicloClinico(); } },
-        { t: "Epinefrina 3 mg IV (alta dose)", s: "Triplicar dose padrão.",
-          fn: () => { playTone(190, 0.3, "sawtooth"); st.perfusao -= 20; addLog("ERRO: Altas doses de epinefrina aumentam dano miocárdico (-20% perfusão).", "danger"); avancarCicloClinico(); } }
-      ]);
-      return;
-    }
-
-    // PASSO 6: CICLOS CLÍNICOS
-    if (st.tela === "step6_ciclo") {
-      st.stepNum = 6; updateHUD();
-      const isShockNow = RHYTHM_INFO[st.ritmo].isShockable;
-
-      if (isShockNow) {
-        const precisaEpi = (st.epiDoses === 0 || (st.ciclo - st.ultCicloEpi) >= 2);
-        renderOptions(`CICLO ${st.ciclo}/5 — RITMO CHOCÁVEL (${RHYTHM_INFO[st.ritmo].label})`, [
-          { t: `⚡ DESFIBRILAR (${st.choques + 1}º Choque — 200J) + retomar RCP`, s: "Choque imediato + compressões por 2 min.",
-            fn: () => {
-              playTone(900, 0.25, "square"); st.choques++; st.perfusao += 14;
-              addLog(`${st.choques}º Choque (200J) aplicado! Compressões retomadas imediatamente.`, "good");
-              if (!st.caso.chocavel && st.causaTratada) {
-                entrarFasePosPcr("Após tratar a causa e desfibrilar a FV, o monitor organiza em Ritmo Sinusal com pulso central forte!");
-              } else if (!st.caso.chocavel) {
-                st.ritmo = st.caso.ritmoIni;
-                addLog("Saiu da FV, mas sem tratar a causa retornou a ritmo não chocável.", "danger");
-                avancarCicloClinico();
-              } else {
-                st.tela = "step6_pos_choque";
-                render();
-              }
-            } },
-          { t: "🩺 Investigar Causa (Exame + POCUS + Lab)", s: "Buscar causas reversíveis (ex: IAM, Torsades/Mg2+).",
-            fn: () => { playTone(620, 0.1); st.pistasVistas++; addLog(st.caso.exame + " | " + st.caso.lab + " | " + st.caso.hist, "clue"); render(); } },
-          { t: precisaEpi ? "💉 Administrar Epinefrina 1 mg IV (sem chocar antes)" : "💊 Antiarrítmico sem chocar antes",
-            s: "Pular desfibrilação em ritmo chocável.",
-            fn: () => { playTone(200, 0.3, "sawtooth"); st.perfusao -= 22; addLog("ERRO: Na presença de FV/TVSP, o choque tem prioridade antes das drogas (-22% perfusão).", "danger"); avancarCicloClinico(); } },
-          { t: "Administrar Atropina 1 mg IV", s: "Droga sem indicação na FV/TVSP.",
-            fn: () => derrota("Atropina não trata FV/TVSP. O atraso na desfibrilação foi fatal.") }
-        ], false);
-        return;
-      }
-
-      const precisaEpi = !st.caso.hipotermia && (st.epiDoses === 0 || (st.ciclo - st.ultCicloEpi) >= 2);
-      renderOptions(`CICLO ${st.ciclo}/5 — RITMO NÃO CHOCÁVEL (5Hs e 5Ts)`, [
-        { t: "🩺 Exame Físico + POCUS à beira do leito", s: "Buscar sinais de 5Hs/5Ts sem pausar >10s.",
-          fn: () => { playTone(610, 0.1); st.pistasVistas++; addLog(st.caso.exame + " | " + st.caso.pocus, "clue"); st.tela = "step6_decisao"; render(); } },
-        { t: "🧪 Gasometria / Lab Rápido + História/ECG", s: "Checar pH, K+, Hb, glicemia e ECG prévio.",
-          fn: () => { playTone(630, 0.1); st.pistasVistas++; addLog(st.caso.lab + " | " + st.caso.hist, "clue"); st.tela = "step6_decisao"; render(); } },
-        { t: precisaEpi ? "💉 Administrar Epinefrina 1 mg IV/IO (3–5 min)" : "⚡ Aplicar choque de 200J bifásico agora",
-          s: precisaEpi ? "Manter perfusão coronariana no ciclo atual." : "Desfibrilação em ritmo não chocável.",
-          fn: () => {
-            if (precisaEpi) {
-              playTone(720, 0.12); st.epiDoses++; st.ultCicloEpi = st.ciclo; st.perfusao += 14; st.etco2 += 4;
-              addLog(`Epinefrina 1 mg IV aplicada (dose #${st.epiDoses}).`, "good");
-              avancarCicloClinico();
-            } else {
-              derrota(`ERRO FATAL DO ACLS: Você desfibrilou um ritmo NÃO CHOCÁVEL (${RHYTHM_INFO[st.ritmo].label}).`);
-            }
-          } },
-        { t: "🎯 JÁ SEI A CAUSA — APLICAR TRATAMENTO", s: st.pistasVistas > 0 ? "Escolher intervenção definitiva (5Hs/5Ts)." : "Arriscado tratar no escuro...",
-          fn: () => { st.tela = "step6_tratar"; render(); } }
-      ], false);
-      return;
-    }
-
-    if (st.tela === "step6_pos_choque") {
-      st.stepNum = 6; updateHUD();
-      const podeEpi = (st.epiDoses === 0 || (st.ciclo - st.ultCicloEpi) >= 2);
-      renderOptions(`CICLO ${st.ciclo}/5 — CONDUTA DURANTE A RCP PÓS-CHOQUE`, [
-        { t: "💉 Administrar Epinefrina 1 mg IV + flush 20 mL",
-          s: podeEpi ? "AHA 2025: indicada após falha das tentativas iniciais de choque (a cada 3–5 min)." : "Atenção: dose feita recentemente!",
-          fn: () => {
-            if (!podeEpi) { playTone(210, 0.25, "sawtooth"); st.perfusao -= 15; addLog("Intervalo < 3–5 min entre doses de epinefrina (-15% perfusão).", "danger"); }
-            else { playTone(720, 0.12); st.epiDoses++; st.ultCicloEpi = st.ciclo; st.perfusao += 15; st.etco2 += 4; addLog(`Epinefrina 1 mg IV aplicada pós-choque (dose #${st.epiDoses}).`, "good"); }
-            avancarCicloClinico();
-          } },
-        { t: "💊 Escolher Antiarrítmico / Tratamento Específico", s: "Ex: Amiodarona 300 mg ou Sulfato de Magnésio (Torsades).",
-          fn: () => { st.tela = "step6_tratar"; render(); } },
-        { t: "🩺 Investigar Lab / ECG Prévio da Causa", s: "Confirmar se há QT longo (Torsades) ou IAM.",
-          fn: () => { playTone(620, 0.1); st.pistasVistas++; addLog(st.caso.lab + " | " + st.caso.hist, "clue"); render(); } },
-        { t: "Administrar Atropina 1 mg IV", s: "Droga sem indicação na FV/TVSP.",
-          fn: () => { playTone(190, 0.3, "sawtooth"); st.perfusao -= 18; addLog("ERRO: Atropina não tem papel em FV/TVSP (-18% perfusão).", "danger"); avancarCicloClinico(); } }
-      ], false);
-      return;
-    }
-
-    if (st.tela === "step6_decisao") {
-      st.stepNum = 6; updateHUD();
-      renderOptions(`CICLO ${st.ciclo}/5 — COM ESSA PISTA, QUAL SEU PRÓXIMO PASSO?`, [
-        { t: "🎯 Aplicar Tratamento Específico da Causa agora", s: "Escolher a intervenção para reverter a PCR.",
-          fn: () => { st.tela = "step6_tratar"; render(); } },
-        { t: "🔬 Solicitar outro exame complementar", s: "Buscar mais pistas (consome o ciclo atual).",
-          fn: () => { playTone(600, 0.1); st.pistasVistas++; addLog(st.caso.pocus + " | " + st.caso.lab, "clue"); avancarCicloClinico(); } },
-        { t: "💉 Aplicar nova dose de Epinefrina 1 mg IV", s: "Respeitar intervalo de 3–5 min (2 ciclos).",
-          fn: () => {
-            const pode = !st.caso.hipotermia && (st.epiDoses === 0 || (st.ciclo - st.ultCicloEpi) >= 2);
-            if (!pode) { playTone(220, 0.25, "sawtooth"); st.perfusao -= 15; addLog("Intervalo inadequado ou hipotermia <30°C (-15% perfusão).", "danger"); }
-            else { playTone(720, 0.12); st.epiDoses++; st.ultCicloEpi = st.ciclo; st.perfusao += 14; addLog(`Epinefrina 1 mg IV aplicada (dose #${st.epiDoses}).`, "good"); }
-            avancarCicloClinico();
-          } },
-        { t: "⚡ Aplicar choque de 200J bifásico agora", s: "Desfibrilação imediata.",
-          fn: () => derrota(`ERRO FATAL DO ACLS: Você desfibrilou um ritmo NÃO CHOCÁVEL (${RHYTHM_INFO[st.ritmo].label}).`) }
-      ], false);
-      return;
-    }
-
-    if (st.tela === "step6_tratar") {
-      st.stepNum = 6; updateHUD();
-      const opsT = [
-        { t: "🎯 " + st.caso.tratOk, s: "Intervenção específica",
-          fn: () => {
-            playTone(780, 0.18);
-            st.causaTratada = true;
-            st.perfusao += 25;
-            st.etco2 += 12;
-            addLog(`Intervenção precisa! Conduta definitiva para ${st.caso.causa} aplicada.`, "good");
-            avancarCicloClinico();
-          } },
-        ...st.caso.distratores.map(d => ({
-          t: "🎯 " + d, s: "Intervenção específica",
-          fn: () => {
-            playTone(160, 0.35, "sawtooth");
-            st.perfusao -= 30;
-            st.ritmo = st.caso.ritmoPiora;
-            addLog("CONDUTA INCOMPATÍVEL COM A CAUSA REAL! O ritmo degenerou (-30% perfusão).", "danger");
-            avancarCicloClinico();
-          }
-        }))
-      ];
-      renderOptions("ESCOLHA O TRATAMENTO DEFINITIVO (4 OPÇÕES)", opsT, true);
-      return;
-    }
-
-    // =====================================================================
-    // PASSO 7: CUIDADOS PÓS-PCR INTERATIVOS (4 SUB-ETAPAS • AHA 2025)
-    // =====================================================================
-    if (st.tela === "step7_oxig") {
-      st.stepNum = 7; updateHUD();
-      renderOptions("PÓS-PCR (1/4) — OXIGENAÇÃO E VENTILAÇÃO PÓS-RCE (AHA 2025)", [
-        { t: "FiO2 100% até leitura confiável → titular SpO2 90–98% e PaCO2 35–45 mmHg", s: "Evitar hipoxemia e hiperóxia; considerar gasometria arterial.",
-          fn: () => { playTone(700, 0.12); st.tela = "step7_hemo"; addLog("Oxigenação e ventilação pós-RCE ajustadas conforme AHA 2025 (SpO2 90–98%, PaCO2 35–45 mmHg).", "pos"); render(); } },
-        { t: "Manter FiO2 em 100% fixa por 24h mesmo com SpO2 100%", s: "Hiperóxia prolongada.",
-          fn: () => { playTone(210, 0.25, "sawtooth"); st.errosPosPcr++; st.tela = "step7_hemo"; addLog("ATENÇÃO (AHA 2025): Hiperóxia severa gera radicais livres e piora lesão neurológica. Titule para SpO2 90–98%!", "danger"); render(); } },
-        { t: "Hiperventilar para manter PaCO2 em 25 mmHg", s: "Hipocapnia induzida.",
-          fn: () => derrota("ERRO PÓS-PCR: Hipocapnia intensa causa vasoconstrição cerebral severa e isquemia secundária fatal.") },
-        { t: "Reduzir FiO2 para 21% imediatamente antes de checar SpO2", s: "Risco alto de hipoxemia oculta.",
-          fn: () => derrota("ERRO PÓS-PCR: Hipoxemia precoce pós-RCE provocou nova parada cardíaca irreversível.") }
-      ], true);
-      return;
-    }
-
-    if (st.tela === "step7_hemo") {
-      st.stepNum = 7; updateHUD();
-      renderOptions("PÓS-PCR (2/4) — HEMODINÂMICA E DIAGNÓSTICO PRECOCE (AHA 2025)", [
-        { t: "Manter PAM ≥ 65 mmHg + ECG 12D imediato + considerar TC / POCUS cardíaco", s: "Meta de 2025 foca em PAM ≥ 65 mmHg e diagnóstico precoce.",
-          fn: () => { playTone(720, 0.12); st.tela = "step7_etiologia"; addLog("Hemodinâmica estabilizada (PAM ≥ 65 mmHg) e ECG 12D + exames diagnósticos solicitados.", "pos"); render(); } },
-        { t: "Tolerar PAM de 50 mmHg para não usar vasopressores", s: "Hipotensão permissiva pós-RCE.",
-          fn: () => derrota("ERRO PÓS-PCR: Hipotensão (PAM < 65 mmHg) derrubou a perfusão cerebral e levou a re-parada irreversível.") },
-        { t: "Dispensar ECG 12 derivações pois o monitor já mostra ritmo sinusal", s: "Omitir diagnóstico eletrocardiográfico.",
-          fn: () => { playTone(210, 0.25, "sawtooth"); st.errosPosPcr++; st.tela = "step7_etiologia"; addLog("ATENÇÃO (AHA 2025): ECG de 12 derivações é Classe 1 para TODOS os adultos após RCE!", "danger"); render(); } },
-        { t: "Fazer mais 1 mg de Epinefrina em bolus para subir a pressão", s: "Bolus de PCR em paciente com pulso.",
-          fn: () => derrota("ERRO FATAL PÓS-PCR: Epinefrina 1 mg em bolus após RCE desencadeou taquiarritmia maligna e nova PCR.") }
-      ], true);
-      return;
-    }
-
-    if (st.tela === "step7_etiologia") {
-      st.stepNum = 7; updateHUD();
-      addLog("PÓS-PCR ESPECÍFICO DO CASO: " + st.caso.posPcrPergunta, "clue");
-      const opsE = [
-        { t: "✓ " + st.caso.posPcrOk, s: "Manejo pós-parada específico para " + st.caso.causa,
-          fn: () => { playTone(760, 0.14); st.tela = "step7_neuro"; addLog("Conduta pós-PCR específica do caso aplicada com excelência!", "good"); render(); } },
-        ...st.caso.posPcrDistratores.map(d => ({
-          t: d, s: "Conduta pós-parada",
-          fn: () => { playTone(190, 0.32, "sawtooth"); st.errosPosPcr++; addLog("ERRO NO MANEJO ESPECÍFICO PÓS-PCR! Revisar conduta correta para " + st.caso.causa + ".", "danger"); st.tela = "step7_neuro"; render(); }
-        }))
-      ];
-      renderOptions("PÓS-PCR (3/4) — MANEJO ESPECÍFICO DESTE CASO", opsE, true);
-      return;
-    }
-
-    if (st.tela === "step7_neuro") {
-      st.stepNum = 7; updateHUD();
-      renderOptions("PÓS-PCR (4/4) — TEMPERATURA, CONVULSÕES E NEUROPROGNÓSTICO (AHA 2025)", [
-        { t: "Temp 32–37,5°C por ≥36h (se coma), glicemia 70–180, EEG se coma/mioclonia, prognóstico ≥72h", s: "Protocolo completo AHA 2025 (não suprimir mioclonia sem correlato EEG).",
-          fn: () => { playTone(820, 0.16); vitoria(); } },
-        { t: "Definir mau prognóstico definitivo em 12 horas usando apenas exame motor", s: "Neuroprognóstico precoce e unimodal.",
-          fn: () => derrota("ERRO ÉTICO E CLÍNICO (AHA 2025): O neuroprognóstico deve ser MULTIMODAL e adiado por no mínimo ≥ 72h após RCE/normotermia.") },
-        { t: "Fazer profilaxia anticonvulsivante de rotina e suprimir qualquer mioclonia sem EEG", s: "Condutas Classe 3: Nenhum benefício em 2025.",
-          fn: () => { playTone(210, 0.25, "sawtooth"); st.errosPosPcr++; addLog("ATENÇÃO (AHA 2025): Profilaxia de convulsão de rotina e supressão de mioclonia sem correlato no EEG NÃO são recomendadas.", "danger"); vitoria(); } },
-        { t: "Manter controle de temperatura por apenas 12 horas e liberar febre depois", s: "Duração insuficiente.",
-          fn: () => { playTone(210, 0.25, "sawtooth"); st.errosPosPcr++; addLog("ATENÇÃO (AHA 2025): O controle deliberado de temperatura deve durar PELO MENOS 36 HORAS.", "danger"); vitoria(); } }
-      ], true);
-      return;
-    }
-  }
-
-  function vitoria() {
-    clearInterval(timerInt);
-    st.ritmo = "sinus";
-    updateHUD();
-    stopRhythmSound();
-    playTone(523, 0.15); setTimeout(() => playTone(659, 0.15), 150); setTimeout(() => playTone(784, 0.3), 300);
-
-    const notaPos = st.errosPosPcr === 0
-      ? "Excelente! Você concluiu a reanimação e os 4 pilares pós-PCR sem nenhum erro."
-      : `Paciente estabilizado na UTI! Atenção: houve ${st.errosPosPcr} ponto(s) de melhoria na fase pós-PCR — revise o protocolo completo abaixo.`;
-
-    const listaEspecifica = st.caso.posPcrEspecifico.map(i => `<li>${i}</li>`).join("");
-
-    mostrarFim(true, "PACIENTE SALVO — RCE + CUIDADOS PÓS-PCR CONCLUÍDOS!", `
-      <p><strong>${notaPos}</strong></p>
-      <p style="margin-top:6px;"><strong>Caso:</strong> ${st.caso.causa} — ${st.caso.titulo} (RCE no Ciclo ${st.ciclo}/5).</p>
-
-      <div class="pos-grid">
-        <div class="pos-box highlight">
-          <h3>🎯 Cuidados Pós-PCR Específicos deste Caso (${st.caso.titulo})</h3>
-          <ul>${listaEspecifica}</ul>
-        </div>
-
-        <div class="pos-box">
-          <h3>🫁 Via Aérea, Oxigenação e Ventilação (AHA 2025)</h3>
-          <ul>
-            <li>Confirmar/otimizar via aérea avançada com <strong>capnografia em forma de onda</strong>.</li>
-            <li>Manter <strong>FiO2 100%</strong> até leitura confiável; depois titular para <strong>SpO2 90–98%</strong> (PaO2 60–105 mmHg) — atenção à oximetria em peles mais escuras.</li>
-            <li>Manter normocapnia (<strong>PaCO2 35–45 mmHg</strong>, exceto acidemia grave) e conferir com <strong>gasometria arterial</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="pos-box">
-          <h3>❤️ Hemodinâmica e Diagnóstico Precoce</h3>
-          <ul>
-            <li>Evitar hipotensão mantendo <strong>PAM ≥ 65 mmHg</strong> (fluidos/vasopressores; meta isolada de PAS foi removida em 2025).</li>
-            <li><strong>ECG de 12 derivações</strong> assim que possível (Classe 1).</li>
-            <li>Considerar <strong>TC de cabeça à pelve</strong> e <strong>ecocardiografia / POCUS cardíaco</strong> para etiologia e lesões da RCP.</li>
-          </ul>
-        </div>
-
-        <div class="pos-box">
-          <h3>🌡️ Temperatura, Glicemia e Convulsões</h3>
-          <ul>
-            <li>Se não seguir comandos após suspender sedação: controle deliberado de temperatura entre <strong>32°C e 37,5°C por pelo menos 36 horas</strong> (evitar reaquecimento > 0,5°C/h).</li>
-            <li>Evitar <strong>hipoglicemia (&lt; 70 mg/dL)</strong> e <strong>hiperglicemia (&gt; 180 mg/dL)</strong>.</li>
-            <li>Solicitar <strong>EEG</strong> se coma ou mioclonia; tratar convulsões clínicas/eletrográficas; <strong>não</strong> fazer profilaxia de rotina e <strong>não</strong> suprimir mioclonia sem correlato no EEG.</li>
-          </ul>
-        </div>
-
-        <div class="pos-box">
-          <h3>🧠 Neuroprognóstico, Recuperação e Equipe</h3>
-          <ul>
-            <li><strong>Prognóstico multimodal</strong> consolidado somente <strong>≥ 72h</strong> após RCE/normotermia e sem sedativos (exame clínico, EEG, NSE/NfL, SSEP ≥48h, RM 2–7d).</li>
-            <li>Avaliação estruturada de <strong>sofrimento emocional</strong> (paciente e cuidadores) e <strong>reabilitação multimodal</strong> antes da alta (Classe 1).</li>
-            <li>Realizar <strong>debriefing clínico</strong> (imediato e tardio) com a equipe.</li>
-          </ul>
-        </div>
-      </div>
-    `);
-  }
-
-  function derrota(msg) {
-    clearInterval(timerInt);
-    st.ritmo = "asystole"; ecgMode = "asystole";
-    stopRhythmSound();
-    playTone(320, 0.9, "sawtooth", 0.08);
-
-    const listaEspecifica = st.caso.posPcrEspecifico.map(i => `<li>${i}</li>`).join("");
-
-    mostrarFim(false, "ÓBITO CONFIRMADO", `
-      <p>${msg}</p><br>
-      <p><strong>Caso real:</strong> ${st.caso.causa} — ${st.caso.titulo}.</p>
-      <p><strong>Conduta esperada na PCR:</strong> ${st.caso.tratOk}</p>
-      <div class="pos-grid">
-        <div class="pos-box highlight">
-          <h3>📘 Revisão: O que deveria ser feito no Pós-PCR deste caso</h3>
-          <ul>${listaEspecifica}</ul>
-        </div>
-      </div>
-    `);
-  }
-
-  function mostrarFim(ok, titulo, html) {
-    document.getElementById("screenGame").classList.add("hidden");
-    document.getElementById("screenEnd").classList.remove("hidden");
-    document.getElementById("pillMode").textContent = ok ? "VIVO (RCE)" : "ÓBITO";
-    const card = document.getElementById("endCard");
-    card.className = "end-card " + (ok ? "alive" : "dead");
-    document.getElementById("charStage").innerHTML = ok ? SVG_ALIVE : SVG_DEAD;
-    document.getElementById("endTitle").textContent = titulo;
-    document.getElementById("endBody").innerHTML = html;
-  }
-
-  function goHome() {
-    clearInterval(timerInt);
-    stopRhythmSound();
-    ecgMode = "off";
-    document.getElementById("screenGame").classList.add("hidden");
-    document.getElementById("screenEnd").classList.add("hidden");
-    document.getElementById("screenHome").classList.remove("hidden");
-    document.getElementById("btnAbort").classList.add("hidden");
-    document.getElementById("pillCycle").textContent = "CICLO 0/5";
-    document.getElementById("pillMode").textContent = "ESPERA";
-  }
-
-  // =========================================================================
-  // MONITOR MULTIPARAMÉTRICO CONTÍNUO (10 RITMOS DE ECG + 3 ONDAS)
-  // =========================================================================
-  const canvas = document.getElementById("monitorCanvas");
-  const ctx = canvas.getContext("2d");
-  const W = canvas.width;
-  const bufECG  = new Array(W).fill(24);
-  const bufSPO2 = new Array(W).fill(72);
-  const bufPA   = new Array(W).fill(114);
-  const bufCO2  = new Array(W).fill(154);
-  let tick = 0;
-
-  function sampleECG(t, m) {
-    const base = 24;
-    if (m === "off") return base;
-    if (m === "asystole") return base + (Math.random() - 0.5) * 1.5;
-    if (m === "vf_coarse") return base + Math.sin(t * 0.24) * 11 + Math.cos(t * 0.47) * 7;
-    if (m === "vf_fine")   return base + Math.sin(t * 0.31) * 4.5 + Math.cos(t * 0.63) * 3;
-    if (m === "pvt_mono")  return base + Math.sin(t * 0.22) * 15;
-    if (m === "pvt_poly")  return base + Math.sin(t * 0.26) * (14 * Math.abs(Math.sin(t * 0.03)) + 3);
-    if (m === "pea_agonal") {
-      const p = t % 170;
-      if (p > 55 && p < 95) return base - Math.sin(((p - 55) / 40) * Math.PI) * 14;
-      return base;
-    }
-    if (m === "pea_idio") {
-      const p = t % 120;
-      if (p >= 25 && p < 38) return base - 14;
-      if (p >= 38 && p < 54) return base + 12;
-      if (p >= 62 && p < 82) return base - 6;
-      return base;
-    }
-    const per = m === "pea_tachy" ? 56 : (m === "pea_brady" ? 135 : 85);
-    const p = t % per;
-    if (p > 8 && p < 15) return base - 4;
-    if (p >= 20 && p < 23) return base + 5;
-    if (p >= 23 && p < 26) return base - 20;
-    if (p >= 26 && p < 29) return base + 8;
-    if (p >= 36 && p < 46) return base - 6;
-    return base;
-  }
-
-  function sampleSPO2(t, m) {
-    const base = 72;
-    if (!st.oxiPniLigado || m !== "sinus") return base + (st.oxiPniLigado ? (Math.random() - 0.5) * 1.2 : 0);
-    const p = (t % 85) / 85;
-    if (p < 0.22) return base - Math.sin((p / 0.22) * Math.PI * 0.5) * 19;
-    if (p < 0.45) return base - 19 + ((p - 0.22) / 0.23) * 7;
-    if (p < 0.55) return base - 12 - Math.sin(((p - 0.45) / 0.10) * Math.PI) * 3;
-    if (p < 0.85) return base - 12 + ((p - 0.55) / 0.30) * 12;
-    return base;
-  }
-
-  function samplePA(t, m) {
-    const base = 114;
-    if (!st.oxiPniLigado) return base;
-    if (m === "sinus") {
-      const p = (t % 85) / 85;
-      if (p < 0.15) return base - (p / 0.15) * 17;
-      if (p < 0.40) return base - 17 + ((p - 0.15) / 0.25) * 6;
-      if (p < 0.50) return base - 11 - Math.sin(((p - 0.40) / 0.10) * Math.PI) * 2.5;
-      return base - 11 + ((p - 0.50) / 0.50) * 11;
-    }
-    if (st.rcpOk) {
-      const p = (t % 42) / 42;
-      return base - Math.pow(Math.sin(p * Math.PI), 2) * 10;
-    }
-    return base;
-  }
-
-  function sampleCO2(t, m) {
-    const base = 154;
-    if (!st.capnoLigado) return base;
-    const p = (t % 110) / 110;
-    const amp = m === "sinus" ? 18 : Math.min(15, Math.max(6, (st.etco2 || 12) * 0.6));
-    if (p < 0.10) return base - (p / 0.10) * amp;
-    if (p < 0.55) return base - amp - (p - 0.10) * 3;
-    if (p < 0.63) return base - amp + ((p - 0.55) / 0.08) * amp;
-    return base;
-  }
-
-  function drawLine(buf, color) {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.9;
-    ctx.beginPath();
-    for (let x = 0; x < W; x++) {
-      if (x === 0) ctx.moveTo(x, buf[x]);
-      else ctx.lineTo(x, buf[x]);
-    }
-    ctx.stroke();
-  }
-
-  function loopMonitor() {
-    for (let i = 0; i < 2; i++) {
-      tick++;
-      bufECG.shift();  bufECG.push(sampleECG(tick, ecgMode));
-      bufSPO2.shift(); bufSPO2.push(sampleSPO2(tick, ecgMode));
-      bufPA.shift();   bufPA.push(samplePA(tick, ecgMode));
-      bufCO2.shift();  bufCO2.push(sampleCO2(tick, ecgMode));
-    }
-
-    ctx.clearRect(0, 0, W, canvas.height);
-    drawLine(bufECG,  "#86efac");
-    drawLine(bufSPO2, "#6b88d6");
-    drawLine(bufPA,   "#c96494");
-    drawLine(bufCO2,  "#67e8f9");
-
-    requestAnimationFrame(loopMonitor);
-  }
-  loopMonitor();
-</script>
-</body>
-</html>
