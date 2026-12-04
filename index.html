@@ -103,7 +103,95 @@
       font-size: 0.74rem;
     }
     .btn-mini:hover { border-color: var(--red-bright); background: #2c0f14; }
+/* TELA DE ABERTURA / RECEPÇÃO */
+    .splash-wrap {
+      padding: 36px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 540px;
+      background: radial-gradient(circle at center, rgba(220, 38, 38, 0.14) 0%, transparent 70%);
+    }
 
+    .splash-logo {
+      width: 230px;
+      height: 230px;
+      object-fit: contain;
+      border-radius: 50%;
+      box-shadow: 0 0 38px rgba(220, 38, 38, 0.35);
+      margin-bottom: 22px;
+      animation: splashPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 32px rgba(220, 38, 38, 0.32); }
+      50% { transform: scale(1.03); box-shadow: 0 0 48px rgba(239, 68, 68, 0.52); }
+    }
+
+    .splash-badge {
+      font-size: 0.74rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fca5a5;
+      border: 1px solid var(--border);
+      background: #1d090c;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .splash-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .splash-sub {
+      max-width: 620px;
+      font-size: 0.92rem;
+      color: #d4d4d8;
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+
+    .btn-enter-app {
+      padding: 15px 34px;
+      background: linear-gradient(90deg, #7f1d1d, #dc2626);
+      border: 1px solid var(--red-bright);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(220, 38, 38, 0.35);
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .btn-enter-app:hover {
+      background: linear-gradient(90deg, #991b1b, #ef4444);
+      transform: translateY(-2px);
+    }
+    <!-- TELA DE ABERTURA / RECEPÇÃO -->
+  <div class="splash-wrap" id="screenSplash">
+    <img class="splash-logo" src="logo-ctp.jpg" alt="LAUEP - ACLS - Ritmos Não Chocáveis - CTP"
+         onerror="if(!this.dataset.f){this.dataset.f=1;this.src='photo_4945374599482903815_x.jpg';}else{this.style.display='none';}" />
+    <div class="splash-badge">LAUEP • XXIX • CTP • XXX</div>
+    <h1 class="splash-title">Bem-vindo ao Treinamento ACLS</h1>
+    <p class="splash-sub">
+      Simulador clínico interativo baseado nas <strong>Diretrizes AHA 2025</strong>. Prepare-se para assumir a liderança da sala vermelha, reconhecer ritmos em tempo real e conduzir o protocolo completo de PCR e Cuidados Pós-Parada.
+    </p>
+    <button class="btn-enter-app" onclick="enterLobby()">
+      ▶ ENTRAR NO SIMULADOR
+    </button>
+  </div>
     /* MENU INICIAL */
     .menu-wrap { padding: 22px; }
 
@@ -531,7 +619,7 @@
   </div>
 
   <!-- MENU INICIAL -->
-  <div class="menu-wrap" id="screenHome">
+  <div class="menu-wrap hidden" id="screenHome">
     <div class="brand-hero">
       <img class="logo-img" src="images.jpg" alt="LAUEP"
            onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo-lauep.png';}else{this.style.display='none';}" />
@@ -943,7 +1031,13 @@
     if (c.chocavel) shockGrid.appendChild(b);
     else nonShockGrid.appendChild(b);
   });
-
+function enterLobby() {
+    unlockAudio();
+    playTone(620, 0.12);
+    document.getElementById("screenSplash").classList.add("hidden");
+    document.getElementById("screenHome").classList.remove("hidden");
+  }
+  
   function startRandom() { startGame(Math.floor(Math.random() * CASOS.length), true); }
 
   function startGame(idx, oculto) {
