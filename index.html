@@ -618,6 +618,20 @@
     </div>
   </div>
 
+  <!-- TELA DE ABERTURA / RECEPÇÃO -->
+  <div class="splash-wrap" id="screenSplash">
+    <img class="splash-logo" src="logo-ctp.jpg" alt="LAUEP - ACLS - Ritmos Não Chocáveis - CTP"
+         onerror="if(!this.dataset.f){this.dataset.f=1;this.src='photo_4945374599482903815_x.jpg';}else{this.style.display='none';}" />
+    <div class="splash-badge">LAUEP • XXIX • CTP • XXX</div>
+    <h1 class="splash-title">Bem-vindo ao Treinamento ACLS</h1>
+    <p class="splash-sub">
+      Simulador clínico interativo baseado nas <strong>Diretrizes AHA 2025</strong>. Prepare-se para assumir a liderança da sala vermelha, reconhecer ritmos em tempo real e conduzir o protocolo completo de PCR e Cuidados Pós-Parada.
+    </p>
+    <button class="btn-enter-app" onclick="enterLobby()">
+      ▶ ENTRAR NO SIMULADOR
+    </button>
+  </div>
+
   <!-- MENU INICIAL -->
   <div class="menu-wrap hidden" id="screenHome">
     <div class="brand-hero">
@@ -1695,7 +1709,7 @@ function enterLobby() {
     clearInterval(timerInt);
     st.ritmo = "asystole"; ecgMode = "asystole";
     stopRhythmSound();
-    playTone(320, 0.9, "sawtooth", 0.08);
+    playTone(320, 0.9, "sawtooth", 0.55);
 
     const listaEspecifica = st.caso.posPcrEspecifico.map(i => `<li>${i}</li>`).join("");
 
