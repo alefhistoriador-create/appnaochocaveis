@@ -116,13 +116,15 @@
     }
 
     .splash-logo {
-      width: 230px;
-      height: 230px;
-      object-fit: contain;
+      width: 224px;
+      height: 224px;
+      object-fit: cover;
       border-radius: 50%;
+      border: 3px solid #991b1b;
       box-shadow: 0 0 38px rgba(220, 38, 38, 0.35);
       margin-bottom: 22px;
       animation: splashPulse 2.8s ease-in-out infinite;
+      clip-path: circle(48.5% at 50% 50%);
     }
 
     @keyframes splashPulse {
