@@ -184,7 +184,7 @@
     <!-- TELA DE ABERTURA / RECEPÇÃO -->
   <div class="splash-wrap" id="screenSplash">
     <img class="splash-logo" src="logo-ctp.jpg" alt="LAUEP - ACLS - Ritmos Não Chocáveis - CTP"
-         onerror="if(!this.dataset.f){this.dataset.f=1;this.src='photo_4945374599482903815_x.jpg';}else{this.style.display='none';}" />
+         onerror="var f=['photo_4945374599482903815_x.jpg','images.jpg','logo-lauep.png']; var i=Number(this.dataset.f||0); if(i<f.length){this.dataset.f=i+1;this.src=f[i];}else{this.style.display='none';}" />
     <div class="splash-badge">LAUEP • XXIX • CTP • XXX</div>
     <h1 class="splash-title">Bem-vindo ao Treinamento ACLS</h1>
     <p class="splash-sub">
