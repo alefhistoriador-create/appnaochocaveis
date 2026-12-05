@@ -600,7 +600,7 @@
       LAUEP • TREINAMENTO ACLS 2025 (PCR + PÓS-PARADA)
     </div>
     <div class="top-controls">
-      <span class="pill" id="pillCycle">CICLO 0/5</span>
+      <span class="pill" id="pillCycle">CICLO 0 • 0 min</span>
       <span class="pill" id="pillMode">ESPERA</span>
       <button class="btn-mini" id="btnSound" onclick="toggleSound()">SOM: ON</button>
       <button class="btn-mini hidden" id="btnAbort" onclick="goHome()">SAIR</button>
@@ -752,7 +752,7 @@
         </div>
 
         <div class="status-row">
-          <span>Ciclo: <strong id="stCycle">1 / 5</strong></span>
+          <span>Ciclo (2 min): <strong id="stCycle">1 (2 min)</strong></span>
           <span>Choques: <strong id="stShocks">0</strong></span>
           <span>Epi: <strong id="stEpi">0</strong></span>
           <span>Perfusão: <strong id="stPerf">--</strong></span>
@@ -1122,8 +1122,8 @@ function enterLobby() {
     bar.textContent = info.label;
     bar.className = "mon-top-bar" + (info.cls ? " " + info.cls : "");
 
-    document.getElementById("pillCycle").textContent = st.stepNum === 7 ? "PÓS-PCR" : `CICLO ${st.ciclo}/5`;
-    document.getElementById("stCycle").textContent = st.stepNum === 7 ? "PÓS-RCE" : `${st.ciclo} / 5`;
+    document.getElementById("pillCycle").textContent = st.stepNum === 7 ? "PÓS-PCR" : `CICLO ${st.ciclo} • ${st.ciclo * 2} min`;
+    document.getElementById("stCycle").textContent = st.stepNum === 7 ? "PÓS-RCE" : `${st.ciclo} (${st.ciclo * 2} min)`;
     document.getElementById("stShocks").textContent = st.choques;
     document.getElementById("stEpi").textContent = st.epiDoses;
     document.getElementById("stPerf").textContent = st.stepNum === 7 ? "RCE ATIVO" : (st.rcpOk ? `${Math.max(0, st.perfusao)}%` : "SEM RCP");
@@ -1226,6 +1226,79 @@ function enterLobby() {
     render();
   }
 
+  function evoluirRitmoNoCiclo() {
+    const atual = st.ritmo;
+    const p = st.perfusao;
+    const cid = st.caso.id;
+    let proximo = atual;
+    let motivo = "";
+
+    // Se a causa já foi tratada, o miocárdio tende a organizar (ou converter para chocável organizado antes do RCE)
+    if (st.causaTratada) {
+      if (atual === "asystole" && p >= 55) {
+        proximo = st.caso.chocavel ? "vf_coarse" : "pea_brady";
+        motivo = "Melhora da perfusão coronariana gerou atividade elétrica organizada.";
+      } else if (atual === "vf_fine" && p >= 60) {
+        proximo = "vf_coarse";
+        motivo = "Amplitude da FV aumentou após RCP e terapia específica.";
+      }
+      return { proximo, motivo };
+    }
+
+    // Evolução dinâmica a cada ciclo de 2 min conforme conduta, perfusão e fisiopatologia do caso
+    if (RHYTHM_INFO[atual].isShockable) {
+      // Ritmos chocáveis podem mudar entre si ou degenerar para não chocáveis se perfusão cair ou após choques sem reversão da causa
+      if (p < 40) {
+        proximo = "asystole";
+        motivo = "Perfusão crítica levou à exaustão energética do miocárdio (Assistolia).";
+      } else if (atual === "vf_coarse" && p < 55) {
+        proximo = "vf_fine";
+        motivo = "Queda da perfusão reduziu a amplitude da fibrilação (FV Fina).";
+      } else if (atual === "vf_fine" && p >= 75 && st.epiDoses >= 1) {
+        proximo = "vf_coarse";
+        motivo = "RCP de alta qualidade e epinefrina aumentaram a amplitude da FV (FV Grossa).";
+      } else if ((atual === "pvt_mono" || atual === "pvt_poly") && (st.choques >= 1 || p < 62)) {
+        proximo = p >= 58 ? "vf_coarse" : "pea_wide";
+        motivo = p >= 58
+          ? "Instabilidade elétrica persistente degenerou a TVSP para Fibrilação Ventricular."
+          : "Após choque sem reversão da causa, o ritmo organizou sem pulso (AESP com QRS alargado).";
+      } else if (atual === "vf_coarse" && st.choques >= 2 && st.ciclo >= 3) {
+        proximo = "pea_idio";
+        motivo = "Pós-desfibrilação sem correção da causa de base: atividade elétrica sem pulso (AESP Idioventricular).";
+      }
+    } else {
+      // Ritmos não chocáveis podem degenerar para outros padrões de AESP/assistolia ou evoluir para ritmos chocáveis (FV/TVSP)
+      const propensoArritmia = [5, 6, 7, 8, 16, 19, 20].includes(cid); // Acidose, K+, Betabloq, IAM
+      const propensoObstrutivo = [1, 2, 11, 12, 13, 14, 17, 18].includes(cid); // Hipovolemia, Pneumotórax, Tamponamento, TEP
+
+      if (p < 35) {
+        proximo = "asystole";
+        motivo = "Falência hemodinâmica progressiva levou à Assistolia.";
+      } else if (propensoArritmia && p >= 58 && st.epiDoses >= 1 && (atual === "pea_idio" || atual === "pea_wide" || atual === "pea_avb3" || atual === "pea_brady")) {
+        proximo = cid === 8 ? "pvt_poly" : "vf_coarse";
+        motivo = cid === 8
+          ? "Irritabilidade miocárdica por hipocalemia/QT longo desencadeou TV Polimórfica (Torsades)!"
+          : "Reperfusão parcial com distúrbio metabólico/isquêmico não corrigido degenerou para Fibrilação Ventricular!";
+      } else if (atual === "asystole" && p >= 68 && st.epiDoses >= 1 && !st.caso.hipotermia) {
+        proximo = propensoArritmia ? "vf_fine" : "pea_brady";
+        motivo = propensoArritmia
+          ? "Epinefrina e RCP de alta qualidade converteram a assistolia em FV Fina — reavalie necessidade de choque!"
+          : "Resposta inicial à RCP gerou complexos lentos sem pulso (AESP Bradicárdica).";
+      } else if (propensoObstrutivo && atual === "pea_tachy" && st.ciclo >= 3) {
+        proximo = p >= 55 ? "pea_normo" : "pea_brady";
+        motivo = "Persistência do choque obstrutivo/hipovolêmico desacelerou a frequência ventricular sem pulso.";
+      } else if (atual === "pea_normo" && st.ciclo >= 4) {
+        proximo = "pea_wide";
+        motivo = "Hipóxia miocárdica secundária alargou os complexos QRS (AESP QRS Alargado).";
+      } else if (atual === "pea_brady" && st.ciclo >= 4 && p < 55) {
+        proximo = st.caso.ritmoPiora || "asystole";
+        motivo = "Deterioração clínica sem reversão da causa de base.";
+      }
+    }
+
+    return { proximo, motivo };
+  }
+
   function avancarCicloClinico() {
     if (st.perfusao <= 0) {
       derrota("PERFUSÃO CRÍTICA (0%): A soma de atrasos e erros levou à falência circulatória irreversível.");
@@ -1235,30 +1308,39 @@ function enterLobby() {
     const isShockableNow = RHYTHM_INFO[st.ritmo].isShockable;
 
     if (st.caso.chocavel) {
-      if (st.choques >= 2 && st.causaTratada && st.epiDoses >= 1) {
-        entrarFasePosPcr(`No Ciclo ${st.ciclo}, após ${st.choques} choques, epinefrina e terapia específica (${st.caso.causa}), o paciente organizou em Ritmo Sinusal com pulso central forte!`);
+      if (st.choques >= 2 && st.causaTratada && st.epiDoses >= 1 && !isShockableNow) {
+        entrarFasePosPcr(`Aos ${st.ciclo * 2} min (Ciclo ${st.ciclo}), após ${st.choques} choques, epinefrina e terapia específica (${st.caso.causa}), o paciente organizou em Ritmo Sinusal com pulso central forte!`);
         return;
+      }
+      if (st.choques >= 2 && st.causaTratada && st.epiDoses >= 1 && isShockableNow) {
+        // Permite mais um ciclo de choque após tratar a causa para converter
       }
     } else {
       const epiOk = st.caso.hipotermia ? true : (st.epiDoses >= 1);
       const linhaOk = (st.ritmo !== "asystole") || st.linhaRetaOk;
       if (st.causaTratada && st.ecgLigado && linhaOk && epiOk && !isShockableNow) {
-        entrarFasePosPcr(`No Ciclo ${st.ciclo}, seguindo o ACLS 2025 e revertendo a causa (${st.caso.causa}), o paciente recuperou pulso central forte!`);
+        entrarFasePosPcr(`Aos ${st.ciclo * 2} min (Ciclo ${st.ciclo}), seguindo o ACLS 2025 e revertendo a causa (${st.caso.causa}), o paciente recuperou pulso central forte!`);
         return;
       }
     }
 
     st.ciclo++;
-    if (st.ciclo > 5) {
-      derrota(`LIMITE DE 5 CICLOS ATINGIDO: Sem reversão efetiva (${st.caso.causa}), o paciente evoluiu a óbito.`);
+    const maxCiclos = 6;
+    if (st.ciclo > maxCiclos) {
+      derrota(`REANIMAÇÃO PROLONGADA (${(st.ciclo - 1) * 2} min / ${maxCiclos} ciclos): Sem reversão efetiva (${st.caso.causa}), o paciente evoluiu a óbito.`);
       return;
     }
 
-    addLog(`--- INÍCIO DO CICLO ${st.ciclo}/5 (2 min) • Troca de socorrista e checagem de ritmo (<10s) ---`, "latest");
-    if (st.ciclo >= 4 && !st.causaTratada) {
-      st.ritmo = st.caso.ritmoPiora;
-      st.perfusao -= 10;
-      addLog(`ALERTA: Sem reversão definitiva, o ritmo evoluiu para ${RHYTHM_INFO[st.ritmo].label}!`, "danger");
+    addLog(`--- FIM DE 2 MIN DE RCP • ANÁLISE DE RITMO (≤10s) E TROCA DE COMPRESSOR — CICLO ${st.ciclo} (${st.ciclo * 2} min) ---`, "latest");
+
+    const { proximo, motivo } = evoluirRitmoNoCiclo();
+    if (proximo !== st.ritmo) {
+      st.ritmo = proximo;
+      if (proximo === "asystole") st.linhaRetaOk = false;
+      addLog(`MUDANÇA DE RITMO NA CHECAGEM DE 2 MIN: ${RHYTHM_INFO[st.ritmo].label}. ${motivo}`, RHYTHM_INFO[st.ritmo].isShockable ? "clue" : "danger");
+    } else if (!st.causaTratada && st.ciclo >= 4) {
+      st.perfusao -= 8;
+      addLog(`Ritmo mantido em ${RHYTHM_INFO[st.ritmo].label}, mas a causa primária segue sem correção (-8% perfusão).`, "danger");
     }
 
     st.tela = "step6_ciclo";
@@ -1462,12 +1544,14 @@ function enterLobby() {
 
       if (isShockNow) {
         const precisaEpi = (st.epiDoses === 0 || (st.ciclo - st.ultCicloEpi) >= 2);
-        renderOptions(`CICLO ${st.ciclo}/5 — RITMO NO MONITOR: ${RHYTHM_INFO[st.ritmo].label}`, [
+        renderOptions(`CICLO ${st.ciclo} (${st.ciclo * 2} min) — CHECAGEM DE RITMO: ${RHYTHM_INFO[st.ritmo].label}`, [
           { t: `⚡ DESFIBRILAR (${st.choques + 1}º Choque — 200J) + retomar RCP`, s: "Choque imediato + compressões por 2 min.",
             fn: () => {
               playTone(900, 0.25, "square"); st.choques++; st.perfusao += 14;
               addLog(`${st.choques}º Choque (200J) aplicado! Compressões retomadas imediatamente.`, "good");
-              if (!st.caso.chocavel && st.causaTratada) {
+              if (st.causaTratada && st.choques >= 2 && st.epiDoses >= 1) {
+                entrarFasePosPcr(`Após tratar a causa (${st.caso.causa}) e desfibrilar, o monitor organiza em Ritmo Sinusal com pulso central forte!`);
+              } else if (!st.caso.chocavel && st.causaTratada) {
                 entrarFasePosPcr("Após tratar a causa e desfibrilar a FV, o monitor organiza em Ritmo Sinusal com pulso central forte!");
               } else if (!st.caso.chocavel) {
                 st.ritmo = st.caso.ritmoIni;
@@ -1490,7 +1574,7 @@ function enterLobby() {
       }
 
       const precisaEpi = !st.caso.hipotermia && (st.epiDoses === 0 || (st.ciclo - st.ultCicloEpi) >= 2);
-      renderOptions(`CICLO ${st.ciclo}/5 — INVESTIGAÇÃO E CONDUTA (5Hs e 5Ts)`, [
+      renderOptions(`CICLO ${st.ciclo} (${st.ciclo * 2} min) — RITMO: ${RHYTHM_INFO[st.ritmo].label}`, [
         { t: "🩺 Exame Físico + POCUS à beira do leito", s: "Buscar sinais de 5Hs/5Ts sem pausar >10s.",
           fn: () => { playTone(610, 0.1); st.pistasVistas++; addLog(st.caso.exame + " | " + st.caso.pocus, "clue"); st.tela = "step6_decisao"; render(); } },
         { t: "🧪 Gasometria / Lab Rápido + História/ECG", s: "Checar pH, K+, Hb, glicemia e ECG prévio.",
@@ -1515,7 +1599,7 @@ function enterLobby() {
     if (st.tela === "step6_pos_choque") {
       st.stepNum = 6; updateHUD();
       const podeEpi = (st.epiDoses === 0 || (st.ciclo - st.ultCicloEpi) >= 2);
-      renderOptions(`CICLO ${st.ciclo}/5 — CONDUTA DURANTE A RCP PÓS-CHOQUE`, [
+      renderOptions(`CICLO ${st.ciclo} (${st.ciclo * 2} min) — CONDUTA DURANTE A RCP PÓS-CHOQUE`, [
         { t: "💉 Administrar Epinefrina 1 mg IV + flush 20 mL",
           s: podeEpi ? "AHA 2025: indicada após falha das tentativas iniciais de choque (a cada 3–5 min)." : "Atenção: dose feita recentemente!",
           fn: () => {
@@ -1535,7 +1619,7 @@ function enterLobby() {
 
     if (st.tela === "step6_decisao") {
       st.stepNum = 6; updateHUD();
-      renderOptions(`CICLO ${st.ciclo}/5 — COM ESSA PISTA, QUAL SEU PRÓXIMO PASSO?`, [
+      renderOptions(`CICLO ${st.ciclo} (${st.ciclo * 2} min) — COM ESSA PISTA, QUAL SEU PRÓXIMO PASSO?`, [
         { t: "🎯 Aplicar Tratamento Específico da Causa agora", s: "Escolher a intervenção para reverter a PCR.",
           fn: () => { st.tela = "step6_tratar"; render(); } },
         { t: "🔬 Solicitar outro exame complementar", s: "Buscar mais pistas (consome o ciclo atual).",
@@ -1659,7 +1743,7 @@ function enterLobby() {
 
     mostrarFim(true, "PACIENTE SALVO — RCE + CUIDADOS PÓS-PCR CONCLUÍDOS!", `
       <p><strong>${notaPos}</strong></p>
-      <p style="margin-top:6px;"><strong>Caso:</strong> ${st.caso.causa} — ${st.caso.titulo} (RCE no Ciclo ${st.ciclo}/5).</p>
+      <p style="margin-top:6px;"><strong>Caso:</strong> ${st.caso.causa} — ${st.caso.titulo} (RCE no Ciclo ${st.ciclo} • ${st.ciclo * 2} min).</p>
 
       <div class="pos-grid">
         <div class="pos-box highlight">
@@ -1746,7 +1830,7 @@ function enterLobby() {
     document.getElementById("screenEnd").classList.add("hidden");
     document.getElementById("screenHome").classList.remove("hidden");
     document.getElementById("btnAbort").classList.add("hidden");
-    document.getElementById("pillCycle").textContent = "CICLO 0/5";
+    document.getElementById("pillCycle").textContent = "CICLO 0 • 0 min";
     document.getElementById("pillMode").textContent = "ESPERA";
   }
 
