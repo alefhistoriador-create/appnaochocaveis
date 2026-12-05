@@ -1088,7 +1088,7 @@ function enterLobby() {
     document.getElementById("screenEnd").classList.add("hidden");
     document.getElementById("screenGame").classList.remove("hidden");
     document.getElementById("btnAbort").classList.remove("hidden");
-    document.getElementById("pillMode").textContent = oculto ? "OCULTO" : (caso.chocavel ? "CHOCÁVEL" : "NÃO CHOCÁVEL");
+    document.getElementById("pillMode").textContent = oculto ? "OCULTO" : "PLANTÃO";
 
     addLog(caso.abertura, "latest");
     addLog("Você assume a liderança da sala vermelha. Siga a ordem de prioridades do ACLS.", "");
@@ -1335,7 +1335,7 @@ function enterLobby() {
     // RAMO CHOCÁVEL: 1º CHOQUE
     if (st.tela === "step3_M_choque") {
       st.stepNum = 3; updateHUD();
-      renderOptions("⚡ RITMO CHOCÁVEL DETECTADO! QUAL CONDUTA IMEDIATA?", [
+      renderOptions("⚡ NOVO RITMO NO MONITOR! QUAL CONDUTA IMEDIATA?", [
         { t: "⚡ DESFIBRILAR (200J bifásico), afastar todos e retomar RCP já", s: "Choque não sincronizado + 2 min de compressões sem checar pulso.",
           fn: () => {
             playTone(900, 0.25, "square");
@@ -1433,7 +1433,7 @@ function enterLobby() {
 
     if (st.tela === "step5_V_droga") {
       st.stepNum = 5; updateHUD();
-      renderOptions("PASSO 5 (V) — MEDICAÇÃO INICIAL (NÃO CHOCÁVEL)", [
+      renderOptions("PASSO 5 (V) — MEDICAÇÃO INICIAL", [
         { t: "Epinefrina 1 mg IV/IO + flush 20 mL SF 0,9%",
           s: st.caso.hipotermia ? "Cuidado (AHA 2025): se temp. <30°C, avaliar adiar." : "Dose padrão precoce em ritmos não chocáveis.",
           fn: () => {
@@ -1462,7 +1462,7 @@ function enterLobby() {
 
       if (isShockNow) {
         const precisaEpi = (st.epiDoses === 0 || (st.ciclo - st.ultCicloEpi) >= 2);
-        renderOptions(`CICLO ${st.ciclo}/5 — RITMO CHOCÁVEL (${RHYTHM_INFO[st.ritmo].label})`, [
+        renderOptions(`CICLO ${st.ciclo}/5 — RITMO NO MONITOR: ${RHYTHM_INFO[st.ritmo].label}`, [
           { t: `⚡ DESFIBRILAR (${st.choques + 1}º Choque — 200J) + retomar RCP`, s: "Choque imediato + compressões por 2 min.",
             fn: () => {
               playTone(900, 0.25, "square"); st.choques++; st.perfusao += 14;
@@ -1481,7 +1481,7 @@ function enterLobby() {
           { t: "🩺 Investigar Causa (Exame + POCUS + Lab)", s: "Buscar causas reversíveis (ex: IAM, Torsades/Mg2+).",
             fn: () => { playTone(620, 0.1); st.pistasVistas++; addLog(st.caso.exame + " | " + st.caso.lab + " | " + st.caso.hist, "clue"); render(); } },
           { t: precisaEpi ? "💉 Administrar Epinefrina 1 mg IV (sem chocar antes)" : "💊 Antiarrítmico sem chocar antes",
-            s: "Pular desfibrilação em ritmo chocável.",
+            s: "Fazer droga sem aplicar choque antes.",
             fn: () => { playTone(200, 0.3, "sawtooth"); st.perfusao -= 22; addLog("ERRO: Na presença de FV/TVSP, o choque tem prioridade antes das drogas (-22% perfusão).", "danger"); avancarCicloClinico(); } },
           { t: "Administrar Atropina 1 mg IV", s: "Droga sem indicação na FV/TVSP.",
             fn: () => derrota("Atropina não trata FV/TVSP. O atraso na desfibrilação foi fatal.") }
@@ -1490,13 +1490,13 @@ function enterLobby() {
       }
 
       const precisaEpi = !st.caso.hipotermia && (st.epiDoses === 0 || (st.ciclo - st.ultCicloEpi) >= 2);
-      renderOptions(`CICLO ${st.ciclo}/5 — RITMO NÃO CHOCÁVEL (5Hs e 5Ts)`, [
+      renderOptions(`CICLO ${st.ciclo}/5 — INVESTIGAÇÃO E CONDUTA (5Hs e 5Ts)`, [
         { t: "🩺 Exame Físico + POCUS à beira do leito", s: "Buscar sinais de 5Hs/5Ts sem pausar >10s.",
           fn: () => { playTone(610, 0.1); st.pistasVistas++; addLog(st.caso.exame + " | " + st.caso.pocus, "clue"); st.tela = "step6_decisao"; render(); } },
         { t: "🧪 Gasometria / Lab Rápido + História/ECG", s: "Checar pH, K+, Hb, glicemia e ECG prévio.",
           fn: () => { playTone(630, 0.1); st.pistasVistas++; addLog(st.caso.lab + " | " + st.caso.hist, "clue"); st.tela = "step6_decisao"; render(); } },
         { t: precisaEpi ? "💉 Administrar Epinefrina 1 mg IV/IO (3–5 min)" : "⚡ Aplicar choque de 200J bifásico agora",
-          s: precisaEpi ? "Manter perfusão coronariana no ciclo atual." : "Desfibrilação em ritmo não chocável.",
+          s: precisaEpi ? "Manter perfusão coronariana no ciclo atual." : "Aplicar choque imediato no paciente.",
           fn: () => {
             if (precisaEpi) {
               playTone(720, 0.12); st.epiDoses++; st.ultCicloEpi = st.ciclo; st.perfusao += 14; st.etco2 += 4;
